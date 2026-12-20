@@ -1,3 +1,6 @@
+# 忽略规则必须与 BRANCHING.md 一致。
+# AGENTS.md、BRANCHING.md、scripts/ 和 .githooks/ 必须保持跟踪。
+
 # 依赖
 node_modules/
 .pnp.*
