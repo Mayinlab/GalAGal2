@@ -1,0 +1,55 @@
+{
+  "name": "webgal-terre",
+  "version": "4.7.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n terre,origine,dev-server -c cyan,green,magenta \"yarn dev:terre\" \"yarn dev:origine\" \"yarn dev:start-dev-server\"",
+    "lint": "concurrently -n terre,origine -c cyan,green \"yarn lint:terre\" \"yarn lint:origine\"",
+    "nsis-bundle": "makensis ./installer.nsi",
+    "dev:terre": "cd packages/terre2 && yarn start:debug",
+    "dev:origine": "cd packages/origine2 && yarn dev",
+    "dev:start-dev-server": "cd packages/dev-server && node index.js",
+    "openapi": "cd packages/origine2 && yarn openapi",
+    "lint:terre": "cd packages/terre2 && yarn lint",
+    "lint:origine": "cd packages/origine2 && yarn lint"
+  },
+  "workspaces": {
+    "packages": [
+      "packages/dev-server",
+      "packages/editor-preview-protocol",
+      "packages/terre2",
+      "packages/origine2"
+    ],
+    "nohoist": [
+      "**/WebGAL-electron",
+      "**/WebGAL-electron/**",
+      "**/electron",
+      "**/electron/**"
+    ]
+  },
+  "devDependencies": {
+    "concurrently": "^7.2.2",
+    "iconv-lite": "^0.6.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "yarn@1.22.22",
+  "resolutions": {
+    "**/cloudlogjs/axios": "^0.36.0",
+    "**/pixi-live2d-display-webgal/gh-pages": "^6.3.0",
+    "**/unplugin-info/simple-git": "^4.0.1",
+    "**/@nestjs/platform-express/body-parser": "^1.20.9",
+    "**/@nestjs/platform-express/express": "^4.22.3",
+    "**/@nestjs/platform-express/multer": "^2.5.0",
+    "**/@nestjs/swagger/js-yaml": "^4.3.2",
+    "**/@nestjs/swagger/lodash": "^4.18.1",
+    "tar": "^8.1.7",
+    "ws": "^8.23.2",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "@types/react": "^18.0.0"
+  }
+}
