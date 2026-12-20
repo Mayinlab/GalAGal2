@@ -255,7 +255,8 @@ hotfix/* 从 main 或 version/x.y 拉出，修完后合回来源分支，再回�
 下列内容必须留在版本库中，不得写进忽略规则：
 
 - 本仓库源码、脚本、配置和文档
-- `README.md`、`BRANCHING.md`、`.gitignore`
+- `README.md`、`AGENTS.md`、`BRANCHING.md`、`.gitignore`
+- `scripts/` 与 `.githooks/`
 - `vendor/webgal/` 与 `vendor/webgal-terre/` 中的上游源码
 - 上游许可证和版权文件，包括各层 `LICENSE`、`LICENSE-*`、`License.txt`、`license.txt`
 - `vendor/PROVENANCE.md`
@@ -270,3 +271,7 @@ hotfix/* 从 main 或 version/x.y 拉出，修完后合回来源分支，再回�
 默认分支是 `main`。WebGAL 与 WebGAL_Terre 4.7.0 源码目前在独立工作分支上，对应的拉取请求尚未合并。`develop` 和 `test` 建立之前，新的工作从任务指定的基线拉出；合并方向仍按本文执行，不得把未发布的工作直接当成生产桌面版本。
 
 长期分支建立后，按第 3 节的方向合并。本文件只约束 `Mayinlab/GalAGal2`。
+
+## 8. Git 操作前显示规则
+
+任何代理或贡献者在 commit、创建分支、merge、打标签之前，必须先阅读 `AGENTS.md` 和本文。适用规则由 `scripts/show-branching-rule.sh` 从本文打印。启用方法见 `AGENTS.md`。

@@ -15,4 +15,8 @@ Upstream `LICENSE` files and copyright headers are kept in those trees. Both pro
 
 ## 分支规则
 
+任何 Git 操作之前，先阅读 [AGENTS.md](AGENTS.md) 和 [BRANCHING.md](BRANCHING.md)。
+
 分支种类、合并方向、标签命名，以及必须忽略和必须跟踪的目录，见 [BRANCHING.md](BRANCHING.md)。
+
+克隆后执行 `scripts/enable-git-hooks.sh`，让 commit 和 merge 自动打印适用规则。创建分支和打标签前，先运行 `scripts/git-op.sh` 或 `scripts/show-branching-rule.sh`。
