@@ -1,0 +1,3173 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-04-03 22:03+0800\n"
+"PO-Revision-Date: \n"
+"Last-Translator: YRae02\n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"X-Generator: @lingui/cli\n"
+
+msgid ";注释"
+msgstr ";주석"
+
+msgid "[主线]"
+msgstr "[메인]"
+
+msgid "[支线]"
+msgstr "[서브]"
+
+msgid "*设置拾色器后，点击此按钮以保存更改"
+msgstr "*스포이드를 설정한 후, 버튼을 클릭하여 변경 사항을 저장하세요"
+
+msgid "%"
+msgstr "%"
+
+msgid "<0>应用新的模板</0>"
+msgstr "<0>새 템플릿 적용</0>"
+
+msgid "<0>当前应用的模板：{currentTemplateName}</0>"
+msgstr "<0>현재 적용된 템플릿: {currentTemplateName}</0>"
+
+msgid "1, 2, 3, ..."
+msgstr "1, 2, 3, ..."
+
+msgid "4.6 用户数据迁移"
+msgstr "4.6 사용자 데이터 이동"
+
+msgid "applyStyle 已覆盖"
+msgstr "applyStyle로 덮어씌워짐"
+
+msgid "applyStyle:TextBox_ShowName_Background->TextBox_ShowName_Background_Red;"
+msgstr "applyStyle:TextBox_ShowName_Background->TextBox_ShowName_Background_Red;"
+
+msgid "BGM"
+msgstr "BGM"
+
+msgid "BGM 播放状态"
+msgstr "BGM 재생 상태"
+
+msgid "BGM 音量"
+msgstr "BGM 음량"
+
+msgid "bgm:选择背景音乐;"
+msgstr "bgm:배경음악 선택;"
+
+msgid "callScene:选择场景文件;"
+msgstr "callScene:장면 파일 선택;"
+
+msgid "callSteam: -achievementId=;"
+msgstr "callSteam: -achievementId=;"
+
+msgid "CG"
+msgstr "CG"
+
+msgid "changeBg: 选择背景图片;"
+msgstr "changeBg:배경 이미지 선택;"
+
+msgid "changeFigure:选择立绘文件;"
+msgstr "changeFigure:스탠딩 파일 선택;"
+
+msgid "changeFigureDiff:选择立绘文件;"
+msgstr "changeFigureDiff:스탠딩 파일 선택;"
+
+msgid "changeScene:选择场景文件;"
+msgstr "changeScene:장면 파일 선택;"
+
+msgid "character:选择角色;"
+msgstr "character:캐릭터 선택;"
+
+msgid "choose:选项:选择场景文件;"
+msgstr "choose:선택지:장면 파일 선택;"
+
+msgid "CSS 属性值"
+msgstr "CSS 속성값"
+
+msgid "CSS 属性名："
+msgstr "CSS 속성명:"
+
+msgid "enable 开启，none 或留空关闭"
+msgstr "enable은 켜기, none 또는 비워서 끄기"
+
+msgid "end;"
+msgstr "end;"
+
+msgid "filmMode:enable;"
+msgstr "filmMode:enable;"
+
+msgid "font-family"
+msgstr "font-family"
+
+msgid "getUserInput:;"
+msgstr "getUserInput:;"
+
+msgid "Intro 文本"
+msgstr "Intro 텍스트"
+
+msgid "intro:;"
+msgstr "intro:;"
+
+msgid "jumpLabel:label_1;"
+msgstr "jumpLabel:label_1;"
+
+msgid "label:label_1;"
+msgstr "label:label_1;"
+
+msgid "Live2D 动作"
+msgstr "Live2D 모션"
+
+msgid "Live2D 表情"
+msgstr "Live2D 표정"
+
+msgid "Live2D 预留内存（MB）"
+msgstr "Live2D 예약 메모리 (MB)"
+
+msgid "miniAvatar:选择小头像;"
+msgstr "miniAvatar:미니 프로필 선택;"
+
+msgid "pixiInit;"
+msgstr "pixiInit;"
+
+msgid "pixiPerform:snow;"
+msgstr "pixiPerform:snow;"
+
+msgid "playEffect:选择效果音文件;"
+msgstr "playEffect:효과음 파일 선택;"
+
+msgid "playVideo:选择视频文件;"
+msgstr "playVideo:영상 파일 선택;"
+
+msgid "Portable 模式"
+msgstr "Portable 모드"
+
+msgid "return:;"
+msgstr "return:;"
+
+msgid "RGB电影滤镜"
+msgstr "RGB 영화 필터"
+
+msgid "setAnimation:选择动画文件;"
+msgstr "setAnimation:애니메이션 파일 선택;"
+
+msgid "setComplexAnimation:universalSoftIn -target=fig-center;"
+msgstr "setComplexAnimation:universalSoftIn -target=fig-center;"
+
+msgid "setTextbox:hide;"
+msgstr "setTextbox:hide;"
+
+msgid "setTransform: -duration=0;"
+msgstr "setTransform: -duration=0;"
+
+msgid "setTransition:;"
+msgstr "setTransition:;"
+
+msgid "setVar:a=1;"
+msgstr "setVar:a=1;"
+
+msgid "showVars 通常不需要内容"
+msgstr "showVars는 일반적으로 내용이 필요하지 않습니다"
+
+msgid "showVars;"
+msgstr "showVars;"
+
+msgid "Spine 动画"
+msgstr "Spine 애니메이션"
+
+msgid "Spine 皮肤"
+msgstr "Spine 스킨"
+
+msgid "Steam AppID"
+msgstr "Steam AppID"
+
+msgid "unlockBgm:;"
+msgstr "unlockBgm:;"
+
+msgid "unlockCg:;"
+msgstr "unlockCg:;"
+
+msgid "wait:1000;"
+msgstr "wait:1000;"
+
+msgid "WebGAL 4.7 已采用全新的独立界面架构，不再支持直接编辑旧版模板。"
+msgstr "WebGAL 4.7은 새로운 독립 UI 화면 아키텍처를 채택하여 구버전 템플릿의 직접 편집을 더 이상 지원하지 않습니다."
+
+msgid "WebGAL Standard"
+msgstr "WebGAL Standard"
+
+msgid "WebGAL Terre 4.6 使用新的用户数据目录。建议检查并迁移旧版本数据。"
+msgstr "WebGAL Terre 4.6 은 새로운 사용자 데이터 목록을 사용합니다. 구버전 데이터를 검사하거나 옮기는 것을 권장합니다."
+
+msgid "X轴位移"
+msgstr "X축 이동"
+
+msgid "X轴缩放"
+msgstr "X축 비율"
+
+msgid "Y轴位移"
+msgstr "Y축 이동"
+
+msgid "Y轴缩放"
+msgstr "Y축 비율"
+
+msgid "z-index"
+msgstr "z-index"
+
+msgid "一直显示功能区"
+msgstr "리본 메뉴 항상 표시"
+
+msgid "上一步"
+msgstr "이전 단계"
+
+msgid "上传"
+msgstr "업로드"
+
+msgid "上传字体文件"
+msgstr "글씨체 파일 업로드"
+
+msgid "上传资源"
+msgstr "리소스 업로드"
+
+msgid "上移"
+msgstr "위로 이동"
+
+msgid "下一步"
+msgstr "다음 단계"
+
+msgid "下移"
+msgstr "아래로 이동"
+
+msgid "不使用 when 条件"
+msgstr "when 조건 사용하지 않음"
+
+msgid "不应用模板"
+msgstr "템플릿을 적용하지 않음"
+
+msgid "不拼接先前文本框内的语句"
+msgstr "이전 텍스트 창의 문장과 이어지지 않음"
+
+msgid "不能创建循环连接"
+msgstr "순환 연결을 만들 수 없습니다"
+
+msgid "不设定"
+msgstr "설정 안 함"
+
+msgid "不透明"
+msgstr "불투명도"
+
+msgid "与同目标动画并行"
+msgstr "동일 대상 애니메이션과 병행 실행"
+
+msgid "两端对齐"
+msgstr "양끝 정렬"
+
+msgid "个字"
+msgstr "개의 글자"
+
+msgid "中"
+msgstr "중"
+
+msgid "中间"
+msgstr "중앙"
+
+msgid "中间立绘"
+msgstr "중앙 스탠딩"
+
+msgid "为当前的舞台添加特殊效果"
+msgstr "현재 스테이지에 이펙트 추가"
+
+msgid "为立绘或背景图片设置单段动画效果"
+msgstr "스탠딩 또는 배경 이미지에 단일 구간 애니메이션 이펙트 설정"
+
+msgid "为立绘或背景图片设置多段动画效果"
+msgstr "스탠딩 또는 배경 이미지에 다중 구간 애니메이션 이펙트 설정"
+
+msgid "为立绘或背景图片调用动画效果"
+msgstr "스탠딩 또는 배경 이미지에 애니메이션 불러오기 이펙트를 적용"
+
+msgid "主线剧情"
+msgstr "메인 스토리"
+
+msgid "主页"
+msgstr "홈페이지"
+
+msgid "主题"
+msgstr "테마"
+
+msgid "九宫格"
+msgstr "9-슬라이스"
+
+msgid "交互状态"
+msgstr "상호작용 상태"
+
+msgid "亮度"
+msgstr "밝기"
+
+msgid "仅用于预览，不会写入动画文件"
+msgstr "미리보기 전용이며 애니메이션 파일에 저장되지 않습니다"
+
+msgid "仍直接应用"
+msgstr "그대로 적용"
+
+msgid "从上一关键帧到此帧"
+msgstr "이전 키프레임에서 이 키프레임까지"
+
+msgid "从当前状态开始"
+msgstr "현재 상태에서 시작"
+
+msgid "从本场景选择"
+msgstr "현재 장면에서 선택"
+
+msgid "从默认状态开始"
+msgstr "기본 상태에서 시작"
+
+msgid "代码"
+msgstr "코드"
+
+msgid "代码编辑器"
+msgstr "코드 에디터"
+
+msgid "以下目标路径已存在，未覆盖："
+msgstr "다음 대상의 경로가 이미 존재하므로 덮어쓰지 않았습니다:"
+
+msgid "传入的参数会成为被调用场景的局部变量，在那边用花括号插值取用，场景结束后即消失。"
+msgstr "전달한 인자는 호출된 씬의 지역 변수가 됩니다. 그쪽에서는 중괄호 보간으로 사용하며, 씬이 끝나면 사라집니다."
+
+msgid "伽马值"
+msgstr "감마값"
+
+msgid "位置"
+msgstr "위치"
+
+msgid "使用中的模板："
+msgstr "사용 중인 템플릿:"
+
+msgid "使用引擎内置的特效"
+msgstr "엔진에 내장된 이펙트 사용"
+
+msgid "使用此标签"
+msgstr "본 태그 사용"
+
+msgid "使用特效"
+msgstr "이펙트 사용"
+
+msgid "使用立绘ID"
+msgstr "스탠딩 ID 사용"
+
+msgid "使用自定义特效"
+msgstr "커스텀 특수 효과 사용"
+
+msgid "使用预制特效"
+msgstr "프리셋 특수 효과 사용"
+
+msgid "使用预设"
+msgstr "프리셋 사용"
+
+msgid "使用预设的作用目标，如果设置了id则不生效"
+msgstr "프리셋 대상을 사용하되, ID가 설정된 경우 적용되지 않습니다."
+
+msgid "使用预设目标"
+msgstr "프리셋 대상 사용"
+
+msgid "例如：-100,-100,100,100"
+msgstr "예: -100,-100,100,100"
+
+msgid "例如：^.{regexRange}$"
+msgstr "예: ^.{regexRange}$"
+
+msgid "例如：a=1 或 name=WebGAL"
+msgstr "예: a=1 또는 name=WebGAL"
+
+msgid "例如：a>0 && flag==true"
+msgstr "예: a>0 && flag==true"
+
+msgid "例如：base,dress,smile"
+msgstr "예: base,dress,smile"
+
+msgid "例如：fig-center"
+msgstr "예: fig-center"
+
+msgid "例如：i"
+msgstr "예: i"
+
+msgid "例如：universalSoftIn"
+msgstr "예: universalSoftIn"
+
+msgid "侧边栏"
+msgstr "사이드바"
+
+msgid "侧边栏游戏预览"
+msgstr "사이드바 게임 미리보기"
+
+msgid "保存"
+msgstr "저장"
+
+msgid "保存中..."
+msgstr "저장 중..."
+
+msgid "保存模板配置失败，请稍后重试"
+msgstr "템플릿 구성 저장에 실패했습니다. 잠시후 다시 시도해 주세요"
+
+msgid "保存流程图"
+msgstr "플로차트 저장"
+
+msgid "保持闭眼(毫秒)"
+msgstr "눈 감기 유지(밀리초)"
+
+msgid "保留角色名，留空角色名的语句沿用上句的角色名"
+msgstr "캐릭터 이름을 유지하며, 캐릭터 이름을 비워 둔 문장은 이전 문장의 캐릭터 이름을 이어받음"
+
+msgid "修改时间"
+msgstr "수정 시간"
+
+msgid "修改游戏图标"
+msgstr "게임 아이콘 수정"
+
+msgid "修改预设"
+msgstr "프리셋 편집"
+
+msgid "修改颜色"
+msgstr "색상 수정"
+
+msgid "倒角"
+msgstr "모서리 깎기"
+
+msgid "值"
+msgstr "값"
+
+msgid "值或表达式"
+msgstr "값 또는 표현식"
+
+msgid "偏移"
+msgstr "오프셋"
+
+msgid "偏移右侧距离（定位用）"
+msgstr "우측 오프셋 거리(위치 지정용)"
+
+msgid "偏移左侧距离（定位用）"
+msgstr "좌측 오프셋 거리(위치 지정용)"
+
+msgid "偏移底部距离（定位用）"
+msgstr "하단 오프셋 거리(위치 지정용)"
+
+msgid "偏移顶部距离（定位用）"
+msgstr "상단 오프셋 거리(위치 지정용)"
+
+msgid "停止位置"
+msgstr "정지 위치"
+
+msgid "像素"
+msgstr "픽셀"
+
+msgid "允许跳过"
+msgstr "스킵 허용"
+
+msgid "光辉电影滤镜"
+msgstr "글로우 영화 필터"
+
+msgid "入场时长（单位为毫秒）"
+msgstr "입장 시간(단위: 밀리초)"
+
+msgid "全局变量"
+msgstr "전역 변수"
+
+msgid "全局弹窗"
+msgstr "전역 대화상자"
+
+msgid "全屏文字"
+msgstr "전체 화면 텍스트"
+
+msgid "全屏显示一段文字，用于独白或引出场景"
+msgstr "전체 화면에 텍스트를 표시합니다. 독백이나 장면 도입부에 사용됩니다."
+
+msgid "全部不展示"
+msgstr "모두 숨기기"
+
+msgid "全部展示"
+msgstr "모두 표시"
+
+msgid "全部显示"
+msgstr "모두 표시"
+
+msgid "全部隐藏"
+msgstr "모두 숨기기"
+
+msgid "关于"
+msgstr "About"
+
+msgid "关联立绘"
+msgstr "연결된 스탠딩"
+
+msgctxt "dismiss"
+msgid "关闭"
+msgstr "닫기"
+
+msgid "关闭"
+msgstr "끄기"
+
+msgid "关闭小头像"
+msgstr "미니 프로필 끄기"
+
+msgid "关闭效果音"
+msgstr "효과음 끄기"
+
+msgid "关闭背景"
+msgstr "배경 끄기"
+
+msgid "关闭预览窗口"
+msgstr "미리보기 창 닫기"
+
+msgid "内"
+msgstr "안쪽"
+
+msgid "内容"
+msgstr "내용"
+
+msgid "内置"
+msgstr "내장"
+
+msgid "内置模板为只读，请新建模板后再更换界面"
+msgstr "내장 템플릿은 읽기 전용입니다. 새 템플릿을 만든 후 화면을 교체해 주세요."
+
+msgid "内边距"
+msgstr "안쪽 여백"
+
+msgid "最大宽度"
+msgstr "최대 너비"
+
+msgid "最大高度"
+msgstr "최대 높이"
+
+msgid "最小宽度"
+msgstr "최소 너비"
+
+msgid "最小高度"
+msgstr "최소 높이"
+
+msgid "最新版本"
+msgstr "최신 버전"
+
+msgid "写入变量"
+msgstr "변수에 저장하기"
+
+msgid "写入哪里"
+msgstr "기록 위치"
+
+msgid "分支选择"
+msgstr "분기 선택"
+
+msgid "切换到另一个场景文件，并清除当前场景"
+msgstr "다른 장면 파일로 전환한 뒤, 현재 장면을 초기화"
+
+msgid "切换场景"
+msgstr "장면 전환"
+
+msgid "切换场景，新场景直接替换父场景"
+msgstr "장면을 전환하며, 새 장면이 어버이 장면을 대체합니다"
+
+msgid "切换界面语言"
+msgstr "인터페이스 언어 전환"
+
+msgid "切换立绘"
+msgstr "스탠딩 전환"
+
+msgid "切换立绘差分"
+msgstr "스탠딩 차분 전환"
+
+msgid "切换背景"
+msgstr "배경 전환"
+
+msgid "切换背景图片"
+msgstr "배경 이미지 전환"
+
+msgid "切换角色"
+msgstr "캐릭터 전환"
+
+msgid "切片"
+msgstr "슬라이스"
+
+msgid "列表视图"
+msgstr "목록 확인"
+
+msgid "创建"
+msgstr "생성"
+
+msgid "创建副本"
+msgstr "사본 생성"
+
+msgid "创建新模板"
+msgstr "새 템플릿 생성"
+
+msgid "创建新游戏"
+msgstr "새 게임 생성"
+
+msgid "初始状态"
+msgstr "초기 상태"
+
+msgid "删除"
+msgstr "삭제"
+
+msgid "删除关键帧"
+msgstr "키프레임 삭제"
+
+msgid "删除参数"
+msgstr "인자 삭제"
+
+msgid "删除图层"
+msgstr "레이어 삭제"
+
+msgid "删除属性"
+msgstr "속성 삭제"
+
+msgid "删除播放头处的关键帧"
+msgstr "재생 헤드 위치의 키프레임 삭제"
+
+msgid "删除本句"
+msgstr "현재 문장 삭제"
+
+msgid "删除模板"
+msgstr "템플릿 삭제"
+
+msgid "删除游戏"
+msgstr "게임 삭제"
+
+msgid "删除预设"
+msgstr "프리셋 삭제"
+
+msgid "刷新"
+msgstr "새로고침"
+
+msgid "刷新游戏"
+msgstr "게임 새로고침"
+
+msgid "刷新预览"
+msgstr "미리보기 새로고침"
+
+msgid "前景"
+msgstr "전경"
+
+msgid "功能区显示"
+msgstr "리본 메뉴 표시"
+
+msgid "加粗"
+msgstr "굵게"
+
+msgid "动画"
+msgstr "애니메이션"
+
+msgid "动画名"
+msgstr "애니메이션 이름"
+
+msgid "动画帧控制"
+msgstr "애니메이션 프레임 제어"
+
+msgid "动画编辑器"
+msgstr "애니메이션 에디터"
+
+msgid "动画预览"
+msgstr "애니메이션 미리보기"
+
+msgid "包含"
+msgstr "포함"
+
+msgid "升级并继续"
+msgstr "업그레이드 후 계속"
+
+msgid "升级模板"
+msgstr "템플릿 업그레이드"
+
+msgid "升级游戏模板失败，请检查游戏目录权限后重试。"
+msgstr "게임 템플릿 업그레이드에 실패했습니다. 게임 디렉터리 권한을 확인한 후 다시 시도해 주세요."
+
+msgid "半张嘴"
+msgstr "반쯤 벌린 입"
+
+msgid "单位毫秒。 0~ 有效"
+msgstr "단위는 밀리초. 0~ 유효"
+
+msgid "单段动画"
+msgstr "단일 애니메이션"
+
+msgid "单行注释"
+msgstr "한 줄 주석"
+
+msgid "即将把用户数据迁移到新的目录。文件较多时可能需要一些时间，迁移完成前请不要关闭 WebGAL Terre。"
+msgstr "곧 사용자 데이터를 새로운 목록으로 이동합니다. 파일이 많을 경우 시간이 걸릴 수 있으므로, 완료될 때까지 WebGAL Terre를 닫지 마세요."
+
+msgid "即将把用户数据迁移回默认目录。文件较多时可能需要一些时间。"
+msgstr "사용자 데이터를 기본 목록으로 되돌립니다. 파일이 많을 경우 시간이 걸릴 수 있습니다."
+
+msgctxt "edit history"
+msgid "历史记录"
+msgstr "작업 내역"
+
+msgid "历史记录"
+msgstr "백로그"
+
+msgid "厚度"
+msgstr "두께"
+
+msgid "原尺寸"
+msgstr "원본 크기"
+
+msgid "原样式->新样式，多个用逗号分隔"
+msgstr "기존 스타일->새 스타일, 여러 개는 쉼표로 구분"
+
+msgid "参数值"
+msgstr "파라미터 값"
+
+msgid "参数值，用花括号插值可取调用方的变量"
+msgstr "인자 값. 중괄호 보간으로 호출한 쪽의 변수를 사용할 수 있습니다"
+
+msgid "参数名"
+msgstr "인자 이름"
+
+msgid "双线"
+msgstr "이중선"
+
+msgid "反射电影滤镜"
+msgstr "반사 영화 필터"
+
+msgid "发布的游戏可以在 <0>https://www.openwebgal.com/games/</0> 展示，欢迎分享你的作品！"
+msgstr "배포된 게임은 <0>https://www.openwebgal.com/games/</0> 에 전시됩니다. 여러분의 작품을 공유해 주세요!"
+
+msgid "发现新版本"
+msgstr "새 버전 발견"
+
+msgid "取消"
+msgstr "취소"
+
+msgid "取消固定"
+msgstr "고정 해제"
+
+msgid "变换"
+msgstr "변형"
+
+msgid "变换起点"
+msgstr "변환 시작 상태"
+
+msgid "变量名"
+msgstr "변수명"
+
+msgid "变量表达式"
+msgstr "변수 표현식"
+
+msgid "叠色"
+msgstr "오버레이 색상"
+
+msgid "只展示节点，不展示名称"
+msgstr "노드만 표시하고 이름은 표시하지 않음"
+
+msgid "可在设置中关闭回收站功能后重试，此时删除将不可恢复"
+msgstr "설정에서 휴지통을 끈 뒤 다시 시도할 수 있습니다. 이 경우 삭제한 항목은 복구할 수 없습니다."
+
+msgid "可用 $0 表示当前输入"
+msgstr "$0를 사용하여 현재 입력 표시 가능"
+
+msgid "可能原因是脚本中存在循环跳转，或者目标行之前需要快进的行数过多。"
+msgstr "스크립트 간에 무한 루프가 있거나 대상 줄 이전에 빨리 감기해야 할 행수가 너무 많을 수 있습니다."
+
+msgid "右"
+msgstr "오른쪽"
+
+msgid "右侧"
+msgstr "우측"
+
+msgid "右侧 1/3"
+msgstr "우측 1/3"
+
+msgid "右侧 1/3 立绘"
+msgstr "우측 1/3 스탠딩"
+
+msgid "右侧 1/4"
+msgstr "우측 1/4"
+
+msgid "右侧 1/4 立绘"
+msgstr "우측 1/4 스탠딩"
+
+msgid "右侧立绘"
+msgstr "우측 스탠딩"
+
+msgid "右对齐"
+msgstr "우측 정렬"
+
+msgid "名称"
+msgstr "이름"
+
+msgid "向上"
+msgstr "위쪽"
+
+msgid "向上添加"
+msgstr "위로 추가"
+
+msgid "向下"
+msgstr "아래쪽"
+
+msgid "向右"
+msgstr "오른쪽"
+
+msgid "向左"
+msgstr "왼쪽"
+
+msgid "启动、切换或停止背景音乐的播放"
+msgstr "배경음악 재생, 전환 또는 정지"
+
+msgid "启动图"
+msgstr "시작 이미지"
+
+msgid "启用"
+msgstr "활성"
+
+msgid "启用 when 条件"
+msgstr "when 조건 활성화"
+
+msgid "启用视频跳过"
+msgstr "비디오 건너뛰기 활성화"
+
+msgid "唇形同步与眨眼"
+msgstr "립싱크 및 눈 깜박임"
+
+msgid "回到开头"
+msgstr "처음으로"
+
+msgid "回收站"
+msgstr "휴지통"
+
+msgid "固定弹窗"
+msgstr "고정 팝업"
+
+msgid "图像"
+msgstr "이미지"
+
+msgid "图层"
+msgstr "레이어"
+
+msgid "图层组合"
+msgstr "레이어 조합"
+
+msgid "图形"
+msgstr "비주얼"
+
+msgid "图形编辑器"
+msgstr "그래픽 에디터"
+
+msgid "图片"
+msgstr "그림"
+
+msgid "图片差分"
+msgstr "이미지 차분"
+
+msgid "圆形"
+msgstr "원형"
+
+msgid "圆形缓入"
+msgstr "원형 이즈 인"
+
+msgid "圆形缓入缓出"
+msgstr "원형 이즈 인 아웃"
+
+msgid "圆形缓出"
+msgstr "원형 이즈 아웃"
+
+msgid "圆角"
+msgstr "둥근 모서리"
+
+msgid "圆角矩形"
+msgstr "둥근 사각형"
+
+msgid "在对话框的左下角显示一个小头像"
+msgstr "대화창 좌측 하단에 미니 프로필 표시"
+
+msgid "在当前场景内创建跳转标签"
+msgstr "현재 장면 내에 이동 태그 생성"
+
+msgid "在播放头处添加关键帧，直接修改左侧的数值也会添加。添加后可在轨道上拖动关键帧调整时间，右键设置缓动或删除"
+msgstr "재생 헤드 위치에 키프레임을 추가합니다. 왼쪽 값을 직접 수정해도 추가됩니다. 추가한 뒤 트랙에서 드래그해 시간을 조정하고, 우클릭으로 이징을 설정하거나 삭제할 수 있습니다"
+
+msgid "在文件管理器中打开"
+msgstr "파일 탐색기에서 열기"
+
+msgid "在新标签页中预览"
+msgstr "새 탭에서 미리보기"
+
+msgid "在新标签页打开"
+msgstr "새 탭에서 열기"
+
+msgid "在游戏中显示当前变量"
+msgstr "게임 내에서 현재 변수 표시"
+
+msgid "在这里放置编辑组件"
+msgstr "여기에 편집 위젯 배치"
+
+msgid "场景"
+msgstr "장면"
+
+msgid "场景与分支"
+msgstr "장면 및 분기"
+
+msgid "场景保存失败，请重试"
+msgstr "장면 저장에 실패했습니다. 다시 시도하세요."
+
+msgid "场景文件"
+msgstr "장면 파일"
+
+msgid "场景读取失败，请检查文件是否存在后重试"
+msgstr "장면을 불러오지 못했습니다. 파일이 있는지 확인한 후 다시 시도하세요."
+
+msgid "场景返回"
+msgstr "씬 반환"
+
+msgid "填充"
+msgstr "맞춤"
+
+msgid "填写参数值"
+msgstr "파라미터 값 작성"
+
+msgid "复杂动画"
+msgstr "복잡 애니메이션"
+
+msgid "复杂动画名来自引擎内置动画。若要使用项目动画文件，通常应使用“调用动画”。"
+msgstr "복잡 애니메이션 이름은 엔진에 내장된 애니메이션에서 가져옵니다. 프로젝트 애니메이션 파일을 사용하려면 일반적으로 '애니메이션 불러오기'을 사용해야 합니다."
+
+msgid "外观样式"
+msgstr "외관 스타일"
+
+msgid "外边距"
+msgstr "바깥 여백"
+
+msgid "多段动画"
+msgstr "다중 구간 애니메이션"
+
+msgid "大"
+msgstr "대"
+
+msgid "大雪"
+msgstr "폭설"
+
+msgid "如果使用了自定义模板导致预览效果异常，请关闭此选项。"
+msgstr "커스텀 템플릿 사용으로 인해 미리보기에 이상이 발생할 경우, 이 옵션을 끄시길 바랍니다."
+
+msgid "字体"
+msgstr "폰트"
+
+msgid "字体优化"
+msgstr "폰트 최적화"
+
+msgid "字体优化将在游戏预览窗口低于特定尺寸时，关闭对话文本字体描边，以提升可读性。"
+msgstr "폰트 최적화는 게임 미리보기 창이 특정 크기 이하일때 가독성을 높이기 위해 텍스트 테두리를 비활성화합니다."
+
+msgid "字体大小"
+msgstr "글자 크기"
+
+msgid "字体文件 URL"
+msgstr "폰트 파일 URL"
+
+msgid "字体文件上传失败，请重试"
+msgstr "폰트 파일 업로드에 실패했습니다. 다시 시도해 주세요"
+
+msgid "字体类型"
+msgstr "폰트 유형"
+
+msgid "字体配置"
+msgstr "폰트 구성"
+
+msgid "字号"
+msgstr "글꼴 크기"
+
+msgid "字影"
+msgstr "텍스트 그림자"
+
+msgid "字母间距"
+msgstr "글자 간격"
+
+msgid "字色"
+msgstr "글자 색상"
+
+msgid "字距"
+msgstr "자간"
+
+msgid "字重"
+msgstr "글꼴 두께"
+
+msgid "存档变量"
+msgstr "세이브 변수"
+
+msgid "存档界面"
+msgstr "저장 화면"
+
+msgid "定位方式"
+msgstr "위치 지정 방식"
+
+msgid "实时预览"
+msgstr "실시간 미리보기"
+
+msgid "实时预览关闭"
+msgstr "실시간 미리보기 꺼짐"
+
+msgid "实时预览已停止"
+msgstr "실시간 미리보기가 중지되었습니다"
+
+msgid "实时预览开始时自动注入，正式游戏不会触发。"
+msgstr "실시간 미리보기 시작 시 자동으로 주입되며, 실제 게임에서는 실행되지 않습니다."
+
+msgid "实时预览快进超过了超时时间限制，已停止继续演算。"
+msgstr "실시간 미리보기 빨리 감기가 제한 시간을 초과하여 연산을 중단했습니다."
+
+msgid "实时预览打开"
+msgstr "실시간 미리보기 켜짐"
+
+msgid "实线"
+msgstr "실선"
+
+msgid "实验性快速预览"
+msgstr "실험적 빠른 미리보기"
+
+msgid "宽度"
+msgstr "너비"
+
+msgid "宽高"
+msgstr "크기"
+
+msgid "对比度"
+msgstr "대비"
+
+msgid "对话"
+msgstr "대화"
+
+msgid "对话框标题"
+msgstr "대화창 제목"
+
+msgid "导入模板"
+msgstr "템플릿 불러오기"
+
+msgid "导入自定义界面"
+msgstr "커스텀 화면 가져오기"
+
+msgid "导出"
+msgstr "내보내기"
+
+msgid "导出中..."
+msgstr "내보내는 중..."
+
+msgid "导出为可执行文件"
+msgstr "실행 파일로 내보내기"
+
+msgid "导出为安卓项目文件"
+msgstr "Android 프로젝트 파일로 내보내기"
+
+msgid "导出为网页"
+msgstr "웹페이지로 내보내기"
+
+msgid "导出失败！"
+msgstr "내보내기 실패!"
+
+msgid "导出成功！"
+msgstr "내보내기 성공!"
+
+msgid "导出模板"
+msgstr "템플릿 내보내기"
+
+msgid "将当前模板应用到选定的游戏"
+msgstr "현재 템플릿을 선택한 게임에 적용"
+
+msgid "将文本框文本设置为已读"
+msgstr "텍스트 창의 텍스트를 읽음으로 설정"
+
+msgid "将文本框文本设置为未读"
+msgstr "텍스트 창의 텍스트를 읽지 않음으로 설정"
+
+msgid "小"
+msgstr "소"
+
+msgid "小头像文件"
+msgstr "미니 프로필 파일"
+
+msgid "小头像显示状态"
+msgstr "미니 프로필 표시 상태"
+
+msgid "尚未添加任何字体"
+msgstr "아직 폰트가 추가되지 않았습니다"
+
+msgid "尚未配置任何字体"
+msgstr "아직 구성된 폰트가 없습니다"
+
+msgid "尺寸"
+msgstr "크기"
+
+msgid "局部变量"
+msgstr "지역 변수"
+
+msgid "局部变量即 callScene 传入的参数，随场景调用结束而消失。要改传进来的参数，必须选择局部变量。"
+msgstr "지역 변수는 callScene으로 전달된 인자이며, 씬 호출이 끝나면 사라집니다. 전달된 인자를 수정하려면 \"지역 변수\"를 선택해야 합니다."
+
+msgid "层级顺序"
+msgstr "계층 순서"
+
+msgid "居中"
+msgstr "가운데 정렬"
+
+msgid "居中对齐"
+msgstr "가운데 맞춤"
+
+msgid "展开全部"
+msgstr "모두 펼치기"
+
+msgid "展开样式区"
+msgstr "스타일 패널 펼치기"
+
+msgid "展示小头像"
+msgstr "미니 프로필 표시"
+
+msgid "展示未解锁节点"
+msgstr "잠금 해제되지 않은 노드 표시"
+
+msgid "属性"
+msgstr "속성"
+
+msgid "左"
+msgstr "왼쪽"
+
+msgid "左侧"
+msgstr "왼쪽"
+
+msgid "左侧 1/3"
+msgstr "좌측 1/3"
+
+msgid "左侧 1/3 立绘"
+msgstr "좌측 1/3 스탠딩"
+
+msgid "左侧 1/4"
+msgstr "좌측 1/4"
+
+msgid "左侧 1/4 立绘"
+msgstr "좌측 1/4 스탠딩"
+
+msgid "左侧立绘"
+msgstr "좌측 스탠딩"
+
+msgid "左对齐"
+msgstr "좌측 정렬"
+
+msgid "已创建"
+msgstr "생성됨"
+
+msgid "已启用，删除操作会移动到回收站"
+msgstr "활성화됨: 삭제 작업은 파일을 휴지통으로 이동합니다"
+
+msgid "已存在文件或文件夹 {0}，请输入其他名称"
+msgstr "{0} 파일 또는 폴더가 이미 존재합니다. 다른 이름을 입력해주세요"
+
+msgid "已快进行数"
+msgstr "빨리 감기한 줄 수"
+
+msgid "已禁用，删除操作会永久删除"
+msgstr "비활성화됨: 삭제 작업은 파일을 영구 삭제합니다"
+
+msgid "布局由列表控制"
+msgstr "목록에서 레이아웃 제어"
+
+msgid "帧继承"
+msgstr "키프레임 상속"
+
+msgid "帮助"
+msgstr "도움말"
+
+msgid "帮助文档"
+msgstr "도움말 문서"
+
+msgid "常用设置"
+msgstr "자주 쓰는 설정"
+
+msgid "常规演出"
+msgstr "기본 연출"
+
+msgid "平滑切换指定位置的立绘差分"
+msgstr "지정 위치의 스탠딩 차분을 부드럽게 전환"
+
+msgid "平铺"
+msgstr "타일 배열"
+
+msgid "并行动画"
+msgstr "병렬 애니메이션"
+
+msgid "应用"
+msgstr "적용"
+
+msgid "应用样式"
+msgstr "스타일 적용"
+
+msgid "应用的模板"
+msgstr "적용된 템플릿"
+
+msgid "应用颜色变化"
+msgstr "색상 변경 적용"
+
+msgid "底框图"
+msgstr "테두리 이미지"
+
+msgid "底部快捷栏"
+msgstr "하단 제어 바"
+
+msgid "延迟时间（秒）"
+msgstr "지연 시간(초)"
+
+msgid "建议先将其升级为 4.7 模板后再继续应用（旧版 Stage、UI 目录会自动备份至 legacy-backup）。"
+msgstr "적용하기 전에 4.7 템플릿으로 먼저 업그레이드하는 것을 권장합니다(기존 Stage, UI 폴더는 legacy-backup에 자동 백업됩니다)."
+
+msgid "开启"
+msgstr "켜기"
+
+msgid "开启时，关键帧中的值基于对象当前的状态计算，例如位置、旋转为相加，缩放为相乘；关闭时均为绝对值。可在属性的菜单中修改计算方式。"
+msgstr "켜면 키프레임 값이 오브젝트의 현재 상태를 기준으로 계산됩니다(위치·회전은 더하기, 스케일은 곱하기 등). 끄면 모두 절대값입니다. 계산 방식은 각 속성의 메뉴에서 바꿀 수 있습니다."
+
+msgid "开启时，每个属性只在自己的关键帧之间过渡；关闭时，关键帧中没有设置的属性会回到对象当前的状态。关闭时时间轴左侧显示的数值仍按开启时计算，可能与预览不一致，请以预览为准。"
+msgstr "켜면 각 속성은 자신의 키프레임 사이에서만 보간됩니다. 끄면 키프레임에 설정되지 않은 속성은 오브젝트의 현재 상태로 돌아갑니다. 끈 상태에서도 타임라인 왼쪽에 표시되는 값은 켠 상태로 계산되므로 미리보기와 다를 수 있습니다. 미리보기를 기준으로 확인하세요."
+
+msgid "开始"
+msgstr "시작"
+
+msgid "开始迁移"
+msgstr "이동 시작"
+
+msgid "张开嘴"
+msgstr "벌린 입"
+
+msgid "强度"
+msgstr "강도"
+
+msgid "当前场景"
+msgstr "현재 장면"
+
+msgid "当前场景没有可选标签"
+msgstr "현재 장면에 선택 가능한 태그가 없습니다"
+
+msgid "当前处于 portable 模式，实际数据目录由安装目录下的 data 文件夹决定。"
+msgstr "현재 portable 모드이며, 실제 데이터 목록은 다운로드 목록 내의 data 폴더에 의해 결정됩니다."
+
+msgid "当前模板为旧版格式（{versionText}）"
+msgstr "구버전 형식 템플릿 ({versionText})"
+
+msgid "当前没有检测到可迁移内容，但新版本已经切换为用户数据目录。"
+msgstr "이동 가능한 내용을 감지하지 못했지만, 새 버전은 이미 사용자 데이터 목록으로 전환되었습니다."
+
+msgid "当前浏览器不支持视频播放。"
+msgstr "현재 브라우저에서는 동영상을 재생할 수 없습니다."
+
+msgid "当前浏览器不支持音频播放。"
+msgstr "현재 브라우저에서는 오디오를 재생할 수 없습니다."
+
+msgid "当前游戏使用的模板（{templateLabel}，{templateVersionLabel}）为旧版格式，当前引擎（v{engineVersionLabel}）已不再兼容旧版模板，预览暂时回退至默认界面。"
+msgstr "현재 게임에서 사용 중인 템플릿({templateLabel}, {templateVersionLabel})은 구버전 형식입니다. 현재 엔진(v{engineVersionLabel})은 구버전 템플릿을 지원하지 않아 기본 UI로 대체되었습니다."
+
+msgid "当前游戏模板版本（{templateVersionLabel}）与当前引擎版本（v{engineVersionLabel}）大版本不一致，已回退至默认界面。请检查游戏所用的引擎或模板版本。"
+msgstr "게임 템플릿 버전({templateVersionLabel})과 현재 엔진 버전(v{engineVersionLabel})의 메이저 버전이 일치하지 않아 기본 UI로 대체되었습니다. 엔진 또는 템플릿 버전을 확인해 주세요."
+
+msgid "当前版本"
+msgstr "현재 버전"
+
+msgid "当前状态"
+msgstr "현재 상태"
+
+msgid "当前环境不支持系统文件夹选择器，请手动输入路径。"
+msgstr "현재 환경은 시스템 파일 탐색기를 지원하지 않습니다. 경로를 수동으로 입력해 주세요."
+
+msgid "当前预览变量"
+msgstr "현재 미리보기 변수"
+
+msgid "影色"
+msgstr "그림자 색상"
+
+msgid "循环播放"
+msgstr "반복 재생"
+
+msgid "德语"
+msgstr "독일어"
+
+msgid "快速预览效果"
+msgstr "빠른 미리보기 효과"
+
+msgid "快速预览效果关闭"
+msgstr "빠른 미리보기 효과 꺼짐"
+
+msgid "快速预览效果打开"
+msgstr "빠른 미리보기 효과 켜짐"
+
+msgid "快速预览语句"
+msgstr "빠른 미리보기 문장"
+
+msgid "快速预览语句关闭"
+msgstr "빠른 미리보기 문장 꺼짐"
+
+msgid "快速预览语句打开"
+msgstr "빠른 미리보기 문장 켜짐"
+
+msgid "忽略"
+msgstr "무시"
+
+msgid "忽略此版本"
+msgstr "이 버전 무시"
+
+msgid "恢复默认目录"
+msgstr "기본 목록으로 복원"
+
+msgid "悬停"
+msgstr "호버"
+
+msgid "我确定要删除游戏"
+msgstr "게임 삭제를 확정하겠습니다."
+
+msgid "所选模板为旧版格式"
+msgstr "선택한 템플릿이 구버전 형식입니다"
+
+msgid "手动触发下一句"
+msgstr "수동으로 다음 문장을 표시"
+
+msgid "手动输入 ID"
+msgstr "ID 수동 입력"
+
+msgid "打开动画编辑器"
+msgstr "애니메이션 에디터 열기"
+
+msgid "打开安装目录"
+msgstr "다운로드 목록을 열기"
+
+msgid "打开完整设置"
+msgstr "전체 설정 열기"
+
+msgid "打开或关闭电影模式"
+msgstr "영화 모드 켜기/끄기"
+
+msgid "打开效果编辑器"
+msgstr "이펙트 에디터 열기"
+
+msgid "打开用户数据目录"
+msgstr "사용자 데이터 목록 열기"
+
+msgid "打开设置"
+msgstr "설정 열기"
+
+msgid "打开配置目录"
+msgstr "설정 디렉터리 열기"
+
+msgid "执行到此句"
+msgstr "이 문장까지 실행"
+
+msgid "执行后清除角色名"
+msgstr "실행 후 캐릭터 이름 초기화"
+
+msgid "扩展"
+msgstr "확장"
+
+msgid "扩展名"
+msgstr "확장명"
+
+msgid "拉伸"
+msgstr "늘리기"
+
+msgid "拖动调整时间，右键设置缓动或删除"
+msgstr "드래그해 시간 조정, 우클릭으로 이징 설정 또는 삭제"
+
+msgid "拖拽调整变换（建议打开快速预览效果）"
+msgstr "드래그하여 변형 조정(빠른 미리보기 효과를 켜는 것을 권장합니다)"
+
+msgid "拼接先前文本框内的语句"
+msgstr "이전 텍스트 창 내의 문장과 이어 붙이기"
+
+msgid "拼接模式"
+msgstr "연결 모드"
+
+msgid "持续时间（毫秒）"
+msgstr "지속 시간(밀리초)"
+
+msgid "指针"
+msgstr "포인터"
+
+msgid "按下"
+msgstr "누름"
+
+msgid "排序方式"
+msgstr "정렬 방식"
+
+msgid "排版"
+msgstr "타이포그래피"
+
+msgid "控制是否要显示文本框"
+msgstr "텍스트 창 표시 여부 제어"
+
+msgid "描边"
+msgstr "외곽선"
+
+msgid "描边色"
+msgstr "외곽선 색상"
+
+msgid "提交"
+msgstr "제출"
+
+msgid "提交修改"
+msgstr "수정 제출"
+
+msgid "提前结束当前被调用的场景并回到调用处。返回值会写入调用方 callScene 指定的变量。"
+msgstr "호출된 씬을 미리 끝내고 호출 지점으로 돌아갑니다. 반환값은 호출한 쪽의 callScene이 지정한 변수에 기록됩니다."
+
+msgid "提前结束被调用的场景并回到调用处，可带回一个返回值"
+msgstr "호출된 씬을 미리 끝내고 호출 지점으로 돌아가며, 반환값을 가져올 수 있습니다"
+
+msgid "提示"
+msgstr "힌트"
+
+msgid "提示：先设置立绘/背景，再应用动画，否则找不到目标。"
+msgstr "힌트: 스탠딩/배경을 먼저 설정한 후 애니메이션을 적용하세요. 아니면 대상을 찾을 수 없습니다."
+
+msgid "提示：在编辑结束后，如果发现有失效的鉴赏 CG/BGM ，在 WebGAL 游戏界面的选项中选择清除全部数据以清空。"
+msgstr "힌트: 편집을 끝낸 후 유효하지 않은 CG/BGM이 있는 경우, WebGAL 게임 화면의 옵션에서 '모든 데이터 삭제'를 선택하여 초기화하세요."
+
+msgid "提示：换行符最多可达三行"
+msgstr "힌트: 줄바꿈은 최대 3줄까지 가능합니다"
+
+msgid "提示：效果只有在切换到不同立绘或关闭之前的立绘再重新添加时生效。如果你要为现有的立绘设置效果，请使用单独的设置效果命令"
+msgstr "힌트: 이펙트는 다른 스탠딩으로 전환하거나 이전 스탠딩을 끄고 다시 추가할 때만 적용됩니다. 기존 스탠딩에 이펙트를 설정하려면 개별 이펙트 설정 명령을 사용하세요."
+
+msgid "提示：效果只有在切换到不同背景或关闭之前的背景再重新添加时生效。如果你要为现有的背景设置效果，请使用单独的设置效果命令"
+msgstr "알림: 이펙트는 다른 배경으로 전환하거나 이전 배경을 끄고 다시 추가할 때만 적용됩니다. 기존 배경에 이펙트를 설정하려면 개별 이펙트 설정 명령을 사용하세요."
+
+msgid "提示：效果只有在切换到不同角色或关闭之前的角色再重新添加时生效。如果你要为现有的角色设置效果，请使用单独的设置效果命令"
+msgstr "힌트: 이펙트는 다른 캐릭터로 전환하거나 이전 캐릭터를 끄고 다시 추가할 때만 적용됩니다. 기존 캐릭터에 이펙트를 설정하려면 개별 이펙트 설정 명령을 사용하세요."
+
+msgid "提示：样式中用到的资源放在 assets 目录下"
+msgstr "알림: 스타일에 사용되는 리소스는 assets 목록 안에 배치하세요"
+
+msgid "提示按钮文本"
+msgstr "힌트 버튼 텍스트"
+
+msgid "搜索选项"
+msgstr "옵션 검색"
+
+msgid "撤销"
+msgstr "실행 취소"
+
+msgid "播放"
+msgstr "재생"
+
+msgid "播放一小段视频"
+msgstr "비디오 클립 재생"
+
+msgid "播放一段效果音"
+msgstr "효과음 클립 재생"
+
+msgid "播放效果音"
+msgstr "효과음 재생"
+
+msgid "播放视频"
+msgstr "비디오 재생"
+
+msgid "操作"
+msgstr "조작"
+
+msgid "操作失败"
+msgstr "조작 실패"
+
+msgid "支线{0}"
+msgstr "서브 스토리 {0}"
+
+msgid "收起全部"
+msgstr "모두 접기"
+
+msgid "收起样式区"
+msgstr "스타일 패널 접기"
+
+msgid "放大"
+msgstr "확대"
+
+msgid "故障电影滤镜"
+msgstr "글리치 영화 필터"
+
+msgid "效果"
+msgstr "이펙트"
+
+msgid "效果声音"
+msgstr "효과음"
+
+msgid "效果编辑"
+msgstr "이펙트 편집"
+
+msgid "效果编辑器"
+msgstr "이펙트 에디터"
+
+msgid "效果选项"
+msgstr "이펙트 옵션"
+
+msgid "效果音 ID"
+msgstr "효과음 ID"
+
+msgid "效果音 ID（输入以使效果音循环，后面再用这个 id 来关闭）"
+msgstr "효과음 ID (입력 시 효과음이 루프되며, 나중에 이 ID를 사용하여 끌 수 있습니다)"
+
+msgid "效果音 音量"
+msgstr "효과음 음량"
+
+msgid "效果音播放状态"
+msgstr "효과음 재생 상태"
+
+msgid "效果音文件"
+msgstr "효과음 파일"
+
+msgid "文件内容不是有效的 v2 动画，请在脚本编辑器中修改"
+msgstr "파일 내용이 올바른 v2 애니메이션이 아닙니다. 스크립트 편집기에서 수정하세요"
+
+msgid "文件内容不是有效的角色描述文件，请在脚本编辑器中修改"
+msgstr "파일 내용이 올바른 캐릭터 정의 파일이 아닙니다. 스크립트 편집기에서 수정하세요"
+
+msgid "文件名"
+msgstr "파일 이름"
+
+msgid "文件名不可包含特殊符号"
+msgstr "파일 이름에 특수 기호를 포함할 수 없습니다"
+
+msgid "文件大小"
+msgstr "파일 크기"
+
+msgid "文件路径含有非法字符"
+msgstr "파일 경로에 잘못된 기호가 포함되어 있습니다"
+
+msgid "文字大小"
+msgstr "글자 크기"
+
+msgid "文字展示完执行下一句"
+msgstr "텍스트가 모두 표시된 후 다음 문장을 실행"
+
+msgid "文字展示完等待"
+msgstr "텍스트가 모두 표시된 후 대기"
+
+msgid "文字样式"
+msgstr "텍스트 스타일"
+
+msgid "文字颜色"
+msgstr "글자 색상"
+
+msgid "文本对齐"
+msgstr "텍스트 정렬"
+
+msgid "文本展示后连续执行"
+msgstr "텍스트 표시 후 연속 실행"
+
+msgid "文本显示"
+msgstr "텍스트 표시"
+
+msgid "文本框"
+msgstr "대화창"
+
+msgid "文本框显示状态"
+msgstr "대화창 표시 상태"
+
+msgid "文本长度 (em)"
+msgstr "텍스트 길이(em)"
+
+msgid "文本阴影"
+msgstr "텍스트 그림자"
+
+msgid "文档"
+msgstr "문서"
+
+msgid "新动画名"
+msgstr "새 애니메이션 이름"
+
+msgid "新场景名"
+msgstr "새 장면 이름"
+
+msgid "新增变量"
+msgstr "변수 추가"
+
+msgid "新增字体"
+msgstr "새 폰트 추가"
+
+msgid "新建动画"
+msgstr "새 애니메이션"
+
+msgid "新建场景"
+msgstr "새 장면"
+
+msgid "新建文件"
+msgstr "새 파일"
+
+msgid "新建文件夹"
+msgstr "새 폴더"
+
+msgid "新建模板"
+msgstr "새 템플릿"
+
+msgid "新建流程图"
+msgstr "새 플로차트"
+
+msgid "新建游戏"
+msgstr "새 게임"
+
+msgid "新建角色"
+msgstr "새 캐릭터"
+
+msgid "新建预设"
+msgstr "새 프리셋"
+
+msgid "新文件名"
+msgstr "새 파일 이름"
+
+msgid "新文件夹名"
+msgstr "새 폴더 이름"
+
+msgid "新标签页预览"
+msgstr "새 탭 미리보기"
+
+msgid "新的模板"
+msgstr "새로운 템플릿"
+
+msgid "新的游戏"
+msgstr "새로운 게임"
+
+msgid "新角色名"
+msgstr "새 캐릭터 이름"
+
+msgid "方形"
+msgstr "사각형"
+
+msgid "旁白模式"
+msgstr "나레이션 모드"
+
+msgid "旁白模式，不显示角色名"
+msgstr "나레이션 모드, 캐릭터 이름을 표시하지 않음"
+
+msgid "旁白模式，无角色名"
+msgstr "내레이션 모드, 캐릭터 이름 없음"
+
+msgid "旋转"
+msgstr "회전"
+
+msgid "旋转（弧度）"
+msgstr "회전 (호도)"
+
+msgid "旋转（角度）"
+msgstr "회전(각도)"
+
+msgid "旋转图层"
+msgstr "레이어 회전"
+
+msgid "无"
+msgstr "없음"
+
+msgid "无匹配选项"
+msgstr "일치하는 옵션 없음"
+
+msgid "无效的资源类型"
+msgstr "잘못된 리소스 유형입니다"
+
+msgid "日语"
+msgstr "일본어"
+
+msgid "旧定制引擎"
+msgstr "구버전 커스텀 엔진"
+
+msgid "旧游戏目录"
+msgstr "구버전 게임 목록"
+
+msgid "旧版"
+msgstr "구버전"
+
+msgid "旧版模板当前为只读状态，升级后即可编辑"
+msgstr "구버전 템플릿은 현재 읽기 전용이며 업그레이드 후 편집할 수 있습니다"
+
+msgid "旧自定义模板"
+msgstr "구버전 커스텀 템플릿"
+
+msgid "是否固定弹窗"
+msgstr "팝업 고정 여부"
+
+msgid "是否立即将该游戏的模板升级为 4.7 格式？升级后会自动迁移标题、文本框与分支选择样式，并将原有 Stage、UI 目录备份至 game/template/legacy-backup。"
+msgstr "이 게임의 템플릿을 지금 4.7 형식으로 업그레이드하시겠습니까? 타이틀, 텍스트박스, 선택지 스타일이 자동으로 마이그레이션되며 기존 Stage, UI 폴더는 game/template/legacy-backup에 백업됩니다."
+
+msgid "是否自定义分隔符"
+msgstr "커스텀 구분 기호 사용 여부"
+
+msgid "是否要删除 \"{0}\" ？"
+msgstr "\"{0}\"을(를) 삭제하시겠습니까?"
+
+msgid "是否要删除 \"{gameName}\" ？"
+msgstr "\"{gameName}\"을(를) 삭제하시겠습니까?"
+
+msgid "显示侧边栏"
+msgstr "사이드바 표시"
+
+msgid "显示变量"
+msgstr "변수 표시"
+
+msgid "显示图层"
+msgstr "레이어 표시"
+
+msgid "显示效果"
+msgstr "이펙트 표시"
+
+msgid "显示文本框"
+msgstr "대화창 표시"
+
+msgid "显示立绘"
+msgstr "스탠딩 표시"
+
+msgid "显示背景"
+msgstr "배경 표시"
+
+msgid "显示角色"
+msgstr "캐릭터 표시"
+
+msgid "显示预览窗口"
+msgstr "미리보기 창 표시"
+
+msgid "普通对话"
+msgstr "일반 대화"
+
+msgid "普通对话，显示角色名"
+msgstr "일반 대화, 캐릭터 이름 표시"
+
+msgid "暂不升级"
+msgstr "나중에"
+
+msgid "暂停"
+msgstr "일시정지"
+
+msgid "暂无变量快照"
+msgstr "변수 스냅샷 없음"
+
+msgid "暂无调试变量，点击“新增变量”创建。"
+msgstr "디버그 변수가 없습니다. “변수 추가”를 클릭하여 생성하세요."
+
+msgid "暂无预设"
+msgstr "프리셋 없음"
+
+msgid "更多"
+msgstr "더 보기"
+
+msgid "更多设置"
+msgstr "추가 설정"
+
+msgid "更多选项"
+msgstr "더 많은 옵션"
+
+msgid "更多配置"
+msgstr "추가 구성"
+
+msgid "更换界面"
+msgstr "화면 교체"
+
+msgid "更换界面失败"
+msgstr "화면 교체에 실패했습니다"
+
+msgid "替换 UI 样式标签"
+msgstr "UI 스타일 태그 교체"
+
+msgid "替换同目标动画"
+msgstr "동일 대상 애니메이션 교체"
+
+msgid "替换素材"
+msgstr "리소스 교체"
+
+msgid "未命名模板"
+msgstr "이름 없는 템플릿"
+
+msgid "未找到样式文件"
+msgstr "스타일 파일을 찾을 수 없습니다"
+
+msgid "未指定"
+msgstr "지정되지 않음"
+
+msgid "未知版本"
+msgstr "알 수 없는 버전"
+
+msgid "未设置"
+msgstr "미설정"
+
+msgid "未识别"
+msgstr "인식되지 않음"
+
+msgid "未识别的指令"
+msgstr "인식되지 않은 명령어"
+
+msgid "未选择"
+msgstr "선택 안 됨"
+
+msgid "未选择图层"
+msgstr "선택된 레이어 없음"
+
+msgid "未选择场景"
+msgstr "선택된 장면 없음"
+
+msgid "未选择跳转目标"
+msgstr "이동 대상이 선택되지 않았습니다"
+
+msgid "未选择部件"
+msgstr "선택된 파츠가 없습니다"
+
+msgid "未选择预设"
+msgstr "선택된 프리셋 없음"
+
+msgid "本句前插入句子"
+msgstr "이 문장 앞에 문장 삽입"
+
+msgid "本句执行后执行下一句"
+msgstr "이 문장 실행 후 다음 문장 실행"
+
+msgid "本句执行后等待"
+msgstr "이 문장 실행 후 대기"
+
+msgid "本场景内唯一的 label 名称"
+msgstr "이 장면 내의 유일한 label 이름"
+
+msgid "条件执行"
+msgstr "조건 실행"
+
+msgid "来自实时预览快照"
+msgstr "실시간 미리보기 스냅샷에서 가져옴"
+
+msgid "查看展示到 WebGAL 主页的指引"
+msgstr "WebGAL 홈페이지 가이드 보기"
+
+msgid "查看迁移文档"
+msgstr "이동된 문서 보기"
+
+msgid "标签"
+msgstr "태그"
+
+msgid "标签名"
+msgstr "태그명"
+
+msgid "标红的参数名是引擎保留的通用参数名，不会作为局部变量传入被调用的场景，请换一个名字。"
+msgstr "빨간색 인자 이름은 엔진이 예약한 공통 매개변수 이름입니다. 지역 변수로 호출된 씬에 전달되지 않으니 다른 이름으로 바꿔 주세요."
+
+msgid "标题界面"
+msgstr "타이틀 화면"
+
+msgid "标题背景图片"
+msgstr "타이틀 배경 이미지"
+
+msgid "标题背景音乐"
+msgstr "타이틀 배경음악"
+
+msgid "校验失败提示"
+msgstr "검증 실패 알림"
+
+msgid "样式替换"
+msgstr "스타일 교체"
+
+msgid "根文本长度 (rem)"
+msgstr "루트 텍스트 길이 (rem)"
+
+msgid "根节点"
+msgstr "루트 노드"
+
+msgid "检测到旧版 UI 模板"
+msgstr "구버전 UI 템플릿 감지됨"
+
+msgid "检测到需要迁移的内容：{0}。"
+msgstr "이동이 필요한 내용 감지됨: {0}."
+
+msgid "模式"
+msgstr "모드"
+
+msgid "模拟数据"
+msgstr "시뮬레이션 데이터"
+
+msgid "模板"
+msgstr "템플릿"
+
+msgid "模板 \"{templateName}\" 仍是旧版格式，WebGAL 4.7 引擎已不再直接兼容旧版模板。"
+msgstr "템플릿 \"{templateName}\"은(는) 구버전 형식이므로 WebGAL 4.7 엔진과 직접 호환되지 않습니다."
+
+msgid "模板与引擎版本不匹配"
+msgstr "템플릿 및 엔진 버전 불일치"
+
+msgid "模板列表"
+msgstr "템플릿 목록"
+
+msgid "模板升级失败"
+msgstr "템플릿 업그레이드 실패"
+
+msgid "模板升级失败，请检查模板文件是否可写后重试。"
+msgstr "템플릿 업그레이드에 실패했습니다. 템플릿 파일의 쓰기 권한을 확인한 후 다시 시도해 주세요."
+
+msgid "模板升级失败，请检查模板目录是否可写后重试。"
+msgstr "템플릿 업그레이드에 실패했습니다. 템플릿 디렉터리의 쓰기 권한을 확인한 후 다시 시도해 주세요."
+
+msgid "模板名称"
+msgstr "템플릿 이름"
+
+msgid "模板名称不能为空"
+msgstr "템플릿 이름은 비워둘 수 없습니다"
+
+msgid "模板导入失败，请检查是否存在重名或模板是否完整"
+msgstr "템플릿 불러오기 실패. 이름이 중복되거나 템플릿이 완전한지 확인하세요"
+
+msgid "模板导入成功"
+msgstr "템플릿 불러오기 성공"
+
+msgid "模板已升级为 4.7 格式"
+msgstr "템플릿이 4.7 형식으로 업그레이드되었습니다"
+
+msgid "模板目录"
+msgstr "템플릿 목록"
+
+msgid "模板目录不能以句点或空格结尾。"
+msgstr "템플릿 디렉터리 이름은 마침표나 공백으로 끝날 수 없습니다."
+
+msgid "模糊"
+msgstr "흐림"
+
+msgid "櫻花"
+msgstr "벚꽃"
+
+msgid "正则标记"
+msgstr "정규식 태그"
+
+msgid "正在上传"
+msgstr "업로드 중"
+
+msgid "正在使用动画编辑器，游戏预览暂时隐藏"
+msgstr "애니메이션 에디터를 사용 중이므로 게임 미리보기를 잠시 숨겼습니다"
+
+msgid "正在加载模板配置"
+msgstr "템플릿 구성을 불러오는 중"
+
+msgid "正在升级..."
+msgstr "업그레이드 중..."
+
+msgid "正在读取场景…"
+msgstr "장면을 불러오는 중…"
+
+msgid "正在读取用户数据设置"
+msgstr "사용자 데이터 설정을 읽는 중"
+
+msgid "正常"
+msgstr "정상"
+
+msgid "正常播放 BGM"
+msgstr "정상적으로 BGM 재생"
+
+msgid "正片叠底"
+msgstr "곱하기"
+
+msgid "此指令将结束游戏"
+msgstr "이 명령어는 게임을 종료시킵니다."
+
+msgid "每个流程图只能有一个根节点"
+msgstr "각 플로차트에는 루트 노드를 하나만 둘 수 있습니다"
+
+msgid "毛玻璃"
+msgstr "흐림 효과"
+
+msgid "永不换行"
+msgstr "줄바꿈 안 함"
+
+msgid "法语"
+msgstr "프랑스어"
+
+msgid "泛光"
+msgstr "빛 번짐"
+
+msgid "注视"
+msgstr "시선"
+
+msgid "注视点X(-1~1)"
+msgstr "주시점 X(-1~1)"
+
+msgid "注视点Y(-1~1)"
+msgstr "주시점 Y(-1~1)"
+
+msgid "注释"
+msgstr "주석"
+
+msgid "注释仅在编辑时可见，游戏中不会执行"
+msgstr "주석은 편집창에만 보이며, 게임 화면에 실행되지 않습니다"
+
+msgid "流程图"
+msgstr "플로우차트"
+
+msgid "流程图列表"
+msgstr "플로차트 목록"
+
+msgid "流程图功能（实验性）"
+msgstr "플로차트 기능(실험적)"
+
+msgid "流程图编辑器"
+msgstr "플로차트 편집기"
+
+msgid "浅色"
+msgstr "밝은 색"
+
+msgid "浏览器已选择目录，但出于安全限制不会暴露本地绝对路径，无法直接用于迁移。请手动输入目录路径。"
+msgstr "브라우저가 목록를 선택했지만, 안전으로 인해 로컬 경로가 노출되지 않아 이동에 직접 사용할 수 없습니다. 경로를 수동으로 입력해 주세요."
+
+msgid "淡入淡出"
+msgstr "페이드 인/아웃"
+
+msgid "深色"
+msgstr "어두운 색"
+
+msgid "混合模式"
+msgstr "혼합 모드"
+
+msgid "添加"
+msgstr "추가"
+
+msgid "添加一句对话，可以附带语音"
+msgstr "대화를 한 줄 추가하며 음성을 첨부할 수 있습니다"
+
+msgid "添加一张图片到 CG 鉴赏界面"
+msgstr "CG 감상 인터페이스에 이미지 한 장 추가"
+
+msgid "添加一行注释"
+msgstr "주석 한 줄 추가"
+
+msgid "添加一首音乐到音乐鉴赏界面"
+msgstr "음악 감상 인터페이스에 음악 한 곡 추가"
+
+msgid "添加动画帧"
+msgstr "애니메이션 프레임 추가"
+
+msgid "添加参数"
+msgstr "인자 추가"
+
+msgid "添加图层"
+msgstr "레이어 추가"
+
+msgid "添加属性"
+msgstr "속성 추가"
+
+msgid "添加或切换指定位置的立绘"
+msgstr "지정된 위치의 스탠딩을 추가하거나 전환합니다"
+
+msgid "添加或切换指定位置的角色"
+msgstr "지정된 위치의 캐릭터를 추가하거나 전환합니다"
+
+msgid "添加新行"
+msgstr "새 줄 추가"
+
+msgid "添加新语句"
+msgstr "새 문장 추가"
+
+msgid "添加根节点"
+msgstr "루트 노드 추가"
+
+msgid "添加自定义属性"
+msgstr "커스텀 속성 추가"
+
+msgid "添加色标"
+msgstr "색상 정지점 추가"
+
+msgid "添加节点"
+msgstr "노드 추가"
+
+msgid "添加语句"
+msgstr "문장 추가"
+
+msgid "清除"
+msgstr "지우기"
+
+msgid "清除宽高"
+msgstr "크기 지우기"
+
+msgid "清除当前舞台的特殊效果"
+msgstr "현재 스테이지의 이펙트 초기화"
+
+msgid "清除提示"
+msgstr "알림 초기화"
+
+msgid "清除特效"
+msgstr "특수 효과 초기화"
+
+msgid "清除立绘"
+msgstr "스탠딩 초기화"
+
+msgid "清除角色"
+msgstr "캐릭터 초기화"
+
+msgid "清除角色名，留空角色名的语句不再显示角色名"
+msgstr "캐릭터 이름을 초기화하며, 캐릭터 이름을 비워 둔 문장에는 캐릭터 이름이 표시되지 않음"
+
+msgid "渐变"
+msgstr "그라디언트"
+
+msgid "渐隐"
+msgstr "페이드 마스크"
+
+msgid "游戏"
+msgstr "게임"
+
+msgid "游戏列表"
+msgstr "게임 목록"
+
+msgid "游戏包名"
+msgstr "게임 패키지 이름"
+
+msgid "游戏名称"
+msgstr "게임 이름"
+
+msgid "游戏图标"
+msgstr "게임 아이콘"
+
+msgid "游戏控制"
+msgstr "게임 제어"
+
+msgid "游戏目录"
+msgstr "게임 목록"
+
+msgid "游戏目录不能以句点或空格结尾。"
+msgstr "게임 디렉터리 이름은 마침표나 공백으로 끝날 수 없습니다."
+
+msgid "游戏简介"
+msgstr "게임 소개"
+
+msgid "游戏识别码"
+msgstr "게임 식별 코드"
+
+msgid "游戏配置"
+msgstr "게임 구성"
+
+msgid "源代码"
+msgstr "소스 코드"
+
+msgid "滤色"
+msgstr "스크린"
+
+msgid "滤镜"
+msgstr "필터"
+
+msgid "点击下方升级按钮即可将其转换为 4.7 模板：系统会保留原有字体与资源文件，自动迁移标题、文本框与分支选择样式，并将旧版 Stage、UI 目录备份至 legacy-backup 文件夹。"
+msgstr "아래 업그레이드 버튼을 클릭하면 4.7 템플릿으로 변환됩니다. 기존 글꼴과 에셋 파일은 유지되며 타이틀, 텍스트박스, 선택지 스타일이 자동 마이그레이션되고 구버전 Stage, UI 폴더는 legacy-backup 폴더에 백업됩니다."
+
+msgid "点击或拖拽文件至此上传"
+msgstr "파일을 클릭하거나 여기로 드래그하여 업로드"
+
+msgid "点击编辑节点名称"
+msgstr "클릭하여 노드 이름 편집"
+
+msgid "点状电影滤镜"
+msgstr "점박이 영화 필터"
+
+msgid "特效来源"
+msgstr "특수 효과 출처"
+
+msgid "特效状态"
+msgstr "특수 효과 상태"
+
+msgid "特殊演出"
+msgstr "특수 이펙트"
+
+msgid "环绕"
+msgstr "라운드"
+
+msgid "用户数据"
+msgstr "사용자 데이터"
+
+msgid "用户数据位置"
+msgstr "사용자 데이터 위치"
+
+msgid "用户数据目录"
+msgstr "사용자 데이터 디렉터리"
+
+msgid "用户数据迁移"
+msgstr "사용자 데이터 마이그레이션"
+
+msgid "用户目录模式"
+msgstr "사용자 디렉터리 모드"
+
+msgid "由上一句的 next 连续执行"
+msgstr "이전 문장의 next에 의해 연속 실행"
+
+msgid "电影模式"
+msgstr "시네마틱 모드"
+
+msgid "电影模式值"
+msgstr "시네마틱 모드"
+
+msgid "画布编辑"
+msgstr "캔버스 편집"
+
+msgid "界面导入失败"
+msgstr "화면 가져오기에 실패했습니다"
+
+msgid "界面导入成功"
+msgstr "화면을 가져왔습니다"
+
+msgid "留空使用默认值"
+msgstr "비워두면 기본값 사용"
+
+msgid "留空表示不返回值。可填数字、true/false、字符串或表达式"
+msgstr "비워 두면 반환값이 없습니다. 숫자, true/false, 문자열, 식을 사용할 수 있습니다"
+
+msgid "百分比。 0-100 有效"
+msgstr "백분율. 0-100 유효"
+
+msgid "盒影"
+msgstr "박스 그림자"
+
+msgid "目前没有打开任何文件"
+msgstr "현재 열려 있는 파일이 없습니다"
+
+msgid "目标"
+msgstr "대상"
+
+msgid "目标 ID"
+msgstr "대상 ID"
+
+msgid "目标行"
+msgstr "대상 줄"
+
+msgid "相乘"
+msgstr "곱하기"
+
+msgid "相乘（基准为 0 时视为 1）"
+msgstr "곱하기 (기준이 0이면 1로 간주)"
+
+msgid "相加"
+msgstr "더하기"
+
+msgid "相对"
+msgstr "상대적"
+
+msgid "相对动画"
+msgstr "상대 애니메이션"
+
+msgid "眨眼"
+msgstr "눈 깜박임"
+
+msgid "眨眼间隔(毫秒)"
+msgstr "눈 깜박임 간격 (밀리초)"
+
+msgid "眨眼间隔随机变化(毫秒)"
+msgstr "눈 깜박임 간격 무작위 변화 (밀리초)"
+
+msgid "睁开眼睛"
+msgstr "눈 뜨기"
+
+msgid "睁眼(毫秒)"
+msgstr "눈 뜬 시간 (밀리초)"
+
+msgid "确定"
+msgstr "확인"
+
+msgid "确定要删除 \"{templateName}\" 模板吗？"
+msgstr "\"{templateName}\" 템플릿을 삭제하시겠습니까?"
+
+msgid "确认按钮文本"
+msgstr "확인 버튼 텍스트"
+
+msgid "视图"
+msgstr "보기"
+
+msgid "视觉小说编辑，再进化"
+msgstr "비주얼 노벨 편집, 그리고 진화"
+
+msgid "视频"
+msgstr "비디오"
+
+msgid "视频文件"
+msgstr "비디오 파일"
+
+msgid "视频跳过"
+msgstr "비디오 스킵"
+
+msgid "禁止跳过"
+msgstr "스킵 금지"
+
+msgid "禁止跳过视频"
+msgstr "비디오 스킵 금지"
+
+msgid "禁用"
+msgstr "비활성화"
+
+msgid "禁用样式"
+msgstr "비활성화 스타일"
+
+msgid "移动到回收站失败"
+msgstr "휴지통으로 이동하지 못했습니다"
+
+msgid "移动图层"
+msgstr "레이어 이동"
+
+msgid "移除属性"
+msgstr "속성 제거"
+
+msgid "立即注视"
+msgstr "즉시 주시"
+
+msgid "立绘"
+msgstr "스탠딩"
+
+msgid "立绘 ID"
+msgstr "스탠딩 ID"
+
+msgid "立绘ID（可选）"
+msgstr "스탠딩 ID(선택 사항)"
+
+msgid "立绘位置"
+msgstr "스탠딩 위치"
+
+msgid "立绘插图的ID"
+msgstr "스탠딩 일러스트 ID"
+
+msgid "立绘文件"
+msgstr "스탠딩 파일"
+
+msgid "等待"
+msgstr "대기"
+
+msgid "等待一段时间"
+msgstr "일정 시간 대기"
+
+msgid "等待时间（单位为毫秒）"
+msgstr "대기 시간(단위: 밀리초)"
+
+msgid "等待预览上报部件"
+msgstr "미리보기에서 파츠 정보 대기 중"
+
+msgid "简体中文"
+msgstr "중국어 간체"
+
+msgid "简易模式"
+msgstr "간편 모드"
+
+msgid "红色通道"
+msgstr "빨강 채널"
+
+msgid "素材"
+msgstr "리소스"
+
+msgid "紧急回避"
+msgstr "긴급 회피"
+
+msgid "纯色"
+msgstr "단색"
+
+msgid "纹理"
+msgstr "텍스처"
+
+msgid "线性"
+msgstr "선형"
+
+msgid "线性减淡"
+msgstr "선형 닷지"
+
+msgid "线性渐变"
+msgstr "선형 그라디언트"
+
+msgid "终点回弹"
+msgstr "종점 반동"
+
+msgid "终点弹跳"
+msgstr "종점 튕김"
+
+msgid "结束后保持"
+msgstr "종료 후 유지"
+
+msgid "结束当前 BGM 的播放"
+msgstr "현재 BGM 재생 종료"
+
+msgid "结束当前游戏并回到标题画面"
+msgstr "현재 게임을 종료하고 타이틀 화면으로 돌아갑니다"
+
+msgid "结束游戏"
+msgstr "게임 종료"
+
+msgid "绝对"
+msgstr "절대적"
+
+msgid "绝对值"
+msgstr "절대값"
+
+msgid "继承"
+msgstr "상속"
+
+msgid "继续游戏按钮"
+msgstr "이어하기 버튼"
+
+msgid "绿色通道"
+msgstr "초록 채널"
+
+msgid "缓入"
+msgstr "이즈 인"
+
+msgid "缓入缓出"
+msgstr "이즈 인 아웃"
+
+msgid "缓出"
+msgstr "이즈 아웃"
+
+msgid "缓动"
+msgstr "이징"
+
+msgid "缓动类型"
+msgstr "이징 유형"
+
+msgid "编辑"
+msgstr "편집"
+
+msgid "编辑图标"
+msgstr "아이콘 편집"
+
+msgid "编辑更多选项"
+msgstr "더 많은 옵션 편집"
+
+msgid "编辑模板"
+msgstr "템플릿 편집"
+
+msgid "编辑流程图"
+msgstr "플로차트 편집"
+
+msgid "编辑游戏"
+msgstr "게임 편집"
+
+msgid "编辑组件"
+msgstr "편집 위젯"
+
+msgid "繁体中文"
+msgstr "중국어 번체"
+
+msgid "缩小"
+msgstr "축소"
+
+msgid "缩放"
+msgstr "축소/확대"
+
+msgid "缩放（Ctrl + 滚轮）"
+msgstr "확대/축소 (Ctrl + 휠)"
+
+msgid "缩放图层"
+msgstr "레이어 크기 조절"
+
+msgid "网格视图"
+msgstr "그리드 보기"
+
+msgid "羽化"
+msgstr "흐림"
+
+msgid "老电影滤镜"
+msgstr "옛날 영화 필터"
+
+msgid "耗时"
+msgstr "소요 시간"
+
+msgid "背景"
+msgstr "배경"
+
+msgid "背景与材质"
+msgstr "배경 및 재질"
+
+msgid "背景图像位置"
+msgstr "배경 이미지 위치"
+
+msgid "背景图像大小"
+msgstr "배경 이미지 크기"
+
+msgid "背景图片"
+msgstr "배경 이미지"
+
+msgid "背景文件"
+msgstr "배경 파일"
+
+msgid "背景显示状态"
+msgstr "배경 표시 상태"
+
+msgid "背景音乐"
+msgstr "배경음악"
+
+msgid "背景音乐文件"
+msgstr "배경음악 파일"
+
+msgid "背景颜色"
+msgstr "배경 색상"
+
+msgid "脚本编辑器"
+msgstr "스크립트 에디터"
+
+msgid "自动"
+msgstr "자동"
+
+msgid "自动保存流程图"
+msgstr "플로차트 자동 저장"
+
+msgid "自动换行"
+msgstr "자동 줄바꿈"
+
+msgid "自动隐藏功能区"
+msgstr "리본 메뉴 자동 숨기기"
+
+msgid "自定义"
+msgstr "커스텀"
+
+msgid "自定义 (CSS)"
+msgstr "커스텀 (CSS)"
+
+msgid "自定义 Live2D 绘制范围"
+msgstr "커스텀 Live2D 렌더링 범위"
+
+msgid "自定义值"
+msgstr "커스텀 값"
+
+msgid "自定义分隔符"
+msgstr "커스텀 구분 기호"
+
+msgid "自定义图层"
+msgstr "사용자 지정 레이어"
+
+msgid "自定义特效名称"
+msgstr "커스텀 특수 효과 이름"
+
+msgid "自定义级联选择器分隔符"
+msgstr "커스텀 캐스케이드 선택기 구분 기호"
+
+msgid "舞台对象控制"
+msgstr "스테이지 객체 제어"
+
+msgid "舞台画面"
+msgstr "스테이지 화면"
+
+msgid "节点 {nextNodeId}"
+msgstr "노드 {nextNodeId}"
+
+msgid "节点操作"
+msgstr "노드 작업"
+
+msgid "英语"
+msgstr "영어"
+
+msgid "获取最新版本"
+msgstr "최신 버전 가져오기"
+
+msgid "获取来自用户的字符输入"
+msgstr "사용자로부터 문자부호 입력을 획득"
+
+msgid "获取输入"
+msgstr "입력 가져오기"
+
+msgid "菜单浮层"
+msgstr "메뉴 오버레이"
+
+msgid "落地启动图"
+msgstr "랜딩 이미지"
+
+msgid "蓝色通道"
+msgstr "파랑 채널"
+
+msgid "虚线"
+msgstr "파선"
+
+msgid "行脚本"
+msgstr "줄 스크립트"
+
+msgid "行高"
+msgstr "줄 높이"
+
+msgid "补充"
+msgstr "보완"
+
+msgid "表达式"
+msgstr "표현식"
+
+msgid "被调用场景 return 的值写入哪个变量，留空则丢弃"
+msgstr "호출된 씬의 반환값을 기록할 변수. 비워 두면 버립니다"
+
+msgid "裁剪形状"
+msgstr "자르기 모양"
+
+msgid "要删除属性{0}吗？"
+msgstr "{0} 속성을 삭제하시겠습니까?"
+
+msgid "覆盖"
+msgstr "덮어쓰기"
+
+msgid "角度"
+msgstr "각도"
+
+msgid "角色"
+msgstr "캐릭터"
+
+msgid "角色 ID"
+msgstr "캐릭터 ID"
+
+msgid "角色ID（可选）"
+msgstr "캐릭터 ID(선택 사항)"
+
+msgid "角色位置"
+msgstr "캐릭터 위치"
+
+msgid "角色名，留空以继承上句"
+msgstr "캐릭터 이름 (빈칸으로 두면 이전 문장에서 이어짐)"
+
+msgid "角色名，留空以继承上句:对话;"
+msgstr "캐릭터 이름, 이전 문장과 이으려면 빈칸:대화;"
+
+msgid "角落头像"
+msgstr "구석 미니 프로필"
+
+msgid "解锁名称"
+msgstr "명칭 해금"
+
+msgid "解锁图层"
+msgstr "레이어 잠금 해제"
+
+msgid "解锁成就"
+msgstr "업적 해금"
+
+msgid "解锁的 BGM 名称"
+msgstr "해금된 BGM 이름"
+
+msgid "解锁的 CG 名称"
+msgstr "해금된 CG 이름"
+
+msgid "解锁的 CG 或 BGM 名称"
+msgstr "해금된 CG 또는 BGM 이름"
+
+msgid "解锁鉴赏类型"
+msgstr "해금 갤러리 유형"
+
+msgid "计算方式"
+msgstr "계산 방식"
+
+msgid "设置"
+msgstr "설정"
+
+msgid "设置变量"
+msgstr "변수 설정"
+
+msgid "设置普通变量或全局变量"
+msgstr "일반 변수 또는 전체 변수 설정"
+
+msgid "设置界面"
+msgstr "설정 화면"
+
+msgid "设置立绘或背景的进出场动画"
+msgstr "스탠딩 또는 배경의 입/퇴장 애니메이션 설정"
+
+msgid "设置自定义级联选择器分隔符（输入后按回车键确认）"
+msgstr "커스텀 캐스케이드 선택기 구분 기호 설정 (입력 후 Enter 키를 눌러 확인)"
+
+msgid "设置预览初始状态"
+msgstr "미리보기 초기 상태 설정"
+
+msgid "设置预览对象在动画开始前的状态，相对动画以此为基准"
+msgstr "애니메이션 시작 전 미리보기 대상의 상태를 설정합니다. 상대 애니메이션은 이를 기준으로 합니다"
+
+msgid "该名称为保留字，请输入其他名称"
+msgstr "예약된 이름입니다. 다른 이름을 입력해 주세요"
+
+msgid "该指令会在文本框显示当前变量。"
+msgstr "이 명령어는 텍스트 창에 현재 변수를 표시합니다."
+
+msgid "该指令没有被识别，请打开脚本编辑模式以手动编辑"
+msgstr "이 명령어를 인식할 수 없습니다. 스크립트 편집 모드를 열어 수동으로 편집하세요."
+
+msgid "该文件类型不支持预览"
+msgstr "이 파일 유형은 미리보기를 지원하지 않습니다"
+
+msgid "详细模式"
+msgstr "상세 모드"
+
+msgid "语言"
+msgstr "언어"
+
+msgid "语音"
+msgstr "음성"
+
+msgid "语音音量"
+msgstr "음성 볼륨"
+
+msgid "请完整填写每个字体的信息"
+msgstr "각 폰트의 정보를 빠짐없이 입력해 주세요"
+
+msgid "请输入或选择字体名称"
+msgstr "폰트 이름을 입력하거나 선택하세요"
+
+msgid "请输入搜索提示词..."
+msgstr "검색어를 입력하세요..."
+
+msgid "读档界面"
+msgstr "불러오기 화면"
+
+msgid "调整前景图片"
+msgstr "전경 이미지 조정"
+
+msgid "调整图层顺序"
+msgstr "레이어 순서 변경"
+
+msgid "调整画布大小"
+msgstr "캔버스 크기 조절"
+
+msgid "调整背景图片"
+msgstr "배경 이미지 조정"
+
+msgid "调用 Steam"
+msgstr "Steam 호출"
+
+msgid "调用 Steam 接口，支持多参数"
+msgstr "Steam API 호출, 다중 변수 지원"
+
+msgid "调用/切换场景"
+msgstr "장면 호출/전환"
+
+msgid "调用一段场景文件，在结束后返回父场景"
+msgstr "장면 파일을 호출하고, 종료 후 어버이 장면으로 돌아갑니다"
+
+msgid "调用动画"
+msgstr "애니메이션 호출"
+
+msgid "调用场景"
+msgstr "장면 호출"
+
+msgid "调用场景，新场景结束后返回父场景"
+msgstr "장면을 호출하며, 새 장면 종료 후 어버이 장면으로 돌아갑니다"
+
+msgid "调用引擎内置复杂动画"
+msgstr "엔진 내장 복잡 애니메이션 호출"
+
+msgid "调试变量"
+msgstr "디버그 변수"
+
+msgid "资源"
+msgstr "리소스"
+
+msgid "起止"
+msgstr "범위"
+
+msgid "起止回弹"
+msgstr "시점 종점 반동"
+
+msgid "起止弹跳"
+msgstr "시점 종점 튕김"
+
+msgid "起点回弹"
+msgstr "시점 반동"
+
+msgid "起点弹跳"
+msgstr "시점 튕김"
+
+msgid "跨语句动画"
+msgstr "문장 간 애니메이션"
+
+msgid "跳转 label"
+msgstr "태그 이동"
+
+msgid "跳转到场景"
+msgstr "장면으로 이동"
+
+msgid "跳转到当前场景内的标签"
+msgstr "현재 장면 내의 태그으로 이동"
+
+msgid "跳转到本场景标签"
+msgstr "현재 장면 태그로 이동"
+
+msgid "跳转标签"
+msgstr "이동 태그"
+
+msgid "软化（0-1）"
+msgstr "부드럽게(0-1)"
+
+msgid "输入 label 名称"
+msgstr "label 이름 입력"
+
+msgid "输入任意标签"
+msgstr "임의의 태그 입력"
+
+msgid "输入指令内容"
+msgstr "명령어 내용 입력"
+
+msgid "输入本场景内的 label 名称"
+msgstr "현재 장면 내의 label 이름 입력"
+
+msgid "输入校验正则"
+msgstr "검증 정규식 입력"
+
+msgid "输入目标 ID"
+msgstr "대상 ID 입력"
+
+msgid "边框"
+msgstr "테두리"
+
+msgid "边框与效果"
+msgstr "테두리 및 효과"
+
+msgid "边框宽"
+msgstr "테두리 두께"
+
+msgid "边框色"
+msgstr "테두리 색상"
+
+msgid "迁移到此目录"
+msgstr "이 목록으로 이동"
+
+msgid "过渡时间（单位为毫秒）"
+msgstr "전환 시간(단위: 밀리초)"
+
+msgid "过滤文件"
+msgstr "파일 필터링"
+
+msgid "运行平台"
+msgstr "실행 플랫폼"
+
+msgid "返回"
+msgstr "뒤로"
+
+msgid "返回值"
+msgstr "반환값"
+
+msgid "返回值写入"
+msgstr "반환값 기록 대상"
+
+msgid "返回模板列表"
+msgstr "템플릿 목록으로 돌아가기"
+
+msgid "返回项目列表"
+msgstr "프로젝트 목록으로 돌아가기"
+
+msgid "进出场动画"
+msgstr "입/퇴장 애니메이션"
+
+msgid "连续执行"
+msgstr "연속 실행"
+
+msgid "退场时长（单位为毫秒）"
+msgstr "퇴장 시간(단위: 밀리초)"
+
+msgid "适配画布"
+msgstr "캔버스에 맞추기"
+
+msgid "选中"
+msgstr "선택됨"
+
+msgid "选中样式"
+msgstr "선택 시 스타일"
+
+msgid "选择"
+msgstr "선택"
+
+msgid "选择动画"
+msgstr "애니메이션 선택"
+
+msgid "选择动画文件"
+msgstr "애니메이션 파일 선택"
+
+msgid "选择图层"
+msgstr "레이어 선택"
+
+msgid "选择图片"
+msgstr "이미지 선택"
+
+msgid "选择图片文件"
+msgstr "이미지 파일 선택"
+
+msgid "选择场景文件"
+msgstr "장면 파일 선택"
+
+msgid "选择小头像"
+msgstr "미니 프로필 선택"
+
+msgid "选择小头像文件"
+msgstr "미니 프로필 파일 선택"
+
+msgid "选择应用的模板"
+msgstr "적용할 템플릿 선택"
+
+msgid "选择效果音文件"
+msgstr "효과음 파일 선택"
+
+msgid "选择文件"
+msgstr "파일 선택"
+
+msgid "选择游戏引擎版本"
+msgstr "게임 엔진 버전 선택"
+
+msgid "选择目录"
+msgstr "디렉터리 선택"
+
+msgid "选择视频文件"
+msgstr "비디오 파일 선택"
+
+msgid "选择立绘文件"
+msgstr "스탠딩 파일 선택"
+
+msgid "选择背景图片"
+msgstr "배경 이미지 선택"
+
+msgid "选择背景文件"
+msgstr "배경 파일 선택"
+
+msgid "选择背景音乐"
+msgstr "배경음악 선택"
+
+msgid "选择角色"
+msgstr "캐릭터 선택"
+
+msgid "选择语音文件"
+msgstr "음성 파일 선택"
+
+msgid "选择调用参数"
+msgstr "호출 매개변수 선택"
+
+msgid "选择跳转目标"
+msgstr "점프 대상 선택"
+
+msgid "选择进入动画"
+msgstr "입장 애니메이션 선택"
+
+msgid "选择进入动画文件"
+msgstr "입장 애니메이션 파일 선택"
+
+msgid "选择退出动画"
+msgstr "퇴장 애니메이션 선택"
+
+msgid "选择退出动画文件"
+msgstr "퇴장 애니메이션 파일 선택"
+
+msgid "选择鉴赏资源文件"
+msgstr "갤러리 리소스 파일 선택"
+
+msgid "选择预设目标"
+msgstr "사전 설정 대상 선택"
+
+msgid "选择颜色"
+msgstr "색상 선택"
+
+msgid "选项"
+msgstr "옵션"
+
+msgid "选项名称"
+msgstr "옵션 이름"
+
+msgid "透明度（0-1）"
+msgstr "투명도(0-1)"
+
+msgid "通用"
+msgstr "일반"
+
+msgid "通过选项进入不同的场景"
+msgstr "선택지를 통해 다른 장면으로 진입합니다"
+
+msgid "配置"
+msgstr "구성"
+
+msgid "配置始终保存在统一的 .webgal_terre 目录。游戏、自定义模板和定制引擎可以迁移到其他磁盘。"
+msgstr "구성은 항상 통합된 .webgal_terre 디렉터리에 저장됩니다. 게임, 커스텀 템플릿, 커스텀 엔진은 다른 디스크로 이동 할 수 있습니다."
+
+msgid "配置模板"
+msgstr "템플릿 구성"
+
+msgid "配置目录"
+msgstr "설정 목록"
+
+msgid "重做"
+msgstr "다시 실행"
+
+msgid "重命名"
+msgstr "이름 바꾸기"
+
+msgid "重命名图层"
+msgstr "레이어 이름 변경"
+
+msgid "重命名模板目录"
+msgstr "템플릿 목록의 이름 바꾸기"
+
+msgid "重命名游戏目录"
+msgstr "게임 목록의 이름 바꾸기"
+
+msgid "重命名预设"
+msgstr "프리셋 이름 변경"
+
+msgid "重置旋转"
+msgstr "회전 초기화"
+
+msgid "重试"
+msgstr "다시 시도"
+
+msgid "鉴赏"
+msgstr "감상(갤러리)"
+
+msgid "鉴赏功能"
+msgstr "갤러리"
+
+msgid "鉴赏图片"
+msgstr "이미지 감상"
+
+msgid "鉴赏排序"
+msgstr "감상 정렬"
+
+msgid "鉴赏界面"
+msgstr "감상 화면"
+
+msgid "鉴赏系列"
+msgstr "시리즈 감상"
+
+msgid "鉴赏资源文件"
+msgstr "감상 리소스 파일"
+
+msgid "鉴赏音乐"
+msgstr "음악 감상"
+
+msgid "锁定图层"
+msgstr "레이어 잠금"
+
+msgid "长效"
+msgstr "장기"
+
+msgid "长效变量"
+msgstr "장기 변수"
+
+msgid "长效变量用途"
+msgstr "장기 변수 용도"
+
+msgid "闭上嘴"
+msgstr "다문 입"
+
+msgid "闭上眼睛"
+msgstr "감은 눈"
+
+msgid "闭眼(毫秒)"
+msgstr "눈 감은 시간(밀리초)"
+
+msgid "阈值"
+msgstr "임계값(Threshold)"
+
+msgid "隐藏侧边栏"
+msgstr "사이드바 숨기기"
+
+msgid "隐藏图层"
+msgstr "레이어 숨기기"
+
+msgid "隐藏文本框"
+msgstr "대화창 숨기기"
+
+msgid "雨"
+msgstr "비"
+
+msgid "雪"
+msgstr "눈"
+
+msgid "静态"
+msgstr "정적"
+
+msgid "靠上"
+msgstr "위쪽 정렬"
+
+msgid "靠下"
+msgstr "아래쪽 정렬"
+
+msgid "靠右"
+msgstr "오른쪽 정렬"
+
+msgid "靠左"
+msgstr "왼쪽 정렬"
+
+msgid "音乐"
+msgstr "음악"
+
+msgid "项目主页"
+msgstr "프로젝트 홈페이지"
+
+msgid "预先反向"
+msgstr "사전 반전"
+
+msgid "预置模板"
+msgstr "사전 설정 템플릿"
+
+msgid "预置模板保存在安装目录，请先复制为自定义模板再编辑"
+msgstr "사전 설정 템플릿은 설치 디렉터리에 저장됩니다. 편집하려면 먼저 커스텀 템플릿으로 복사하세요."
+
+msgid "预览"
+msgstr "미리보기"
+
+msgid "预览交互"
+msgstr "상호작용 미리보기"
+
+msgid "预览初始状态"
+msgstr "미리보기 초기 상태"
+
+msgid "预览图标"
+msgstr "미리보기 아이콘"
+
+msgid "预览对象"
+msgstr "미리보기 대상"
+
+msgid "预览窗口"
+msgstr "미리보기 창"
+
+msgid "预设"
+msgstr "프리셋"
+
+msgid "颜色"
+msgstr "색상"
+
+msgid "颜色调整"
+msgstr "색상 조정"
+
+msgid "饱和度"
+msgstr "채도"
+
+msgid "高度"
+msgstr "높이"
+
+msgid "高斯模糊"
+msgstr "가우시안 흐림"
+
+msgid "默认"
+msgstr "기본값"
+
+msgid "默认 default"
+msgstr "기본값 default"
+
+msgid "默认（{0}）"
+msgstr "기본값 ({0})"
+
+msgid "默认值"
+msgstr "기본값"
+
+msgid "默认值0"
+msgstr "기본값 0"
+
+msgid "默认值1"
+msgstr "기본값 1"
+
+msgid "默认值100"
+msgstr "기본값 100"
+
+msgid "默认值1000"
+msgstr "기본값 1000"
+
+msgid "默认值150"
+msgstr "기본값 150"
+
+msgid "默认值24小时"
+msgstr "기본값 24시간"
+
+msgid "默认值50"
+msgstr "기본값 50"
+
+msgid "默认变换和效果"
+msgstr "기본 변환 및 효과"
+
+msgid "默认字重"
+msgstr "기본 굵기"
+
+msgid "默认语言"
+msgstr "기본 언어"
+
+msgid "默认选项"
+msgstr "기본 옵션"
+
+msgid "默认预设"
+msgstr "기본 프리셋"
+
+msgid "鼠标悬浮样式"
+msgstr "마우스 호버 스타일"
+
+msgid "鼠标指针"
+msgstr "마우스 포인터"
+
+msgid "鼠标按下样式"
+msgstr "마우스 클릭 스타일"
