@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GalAGal 工作室</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">本地创作</p>
+        <h1>GalAGal 工作室</h1>
+      </div>
+      <button id="open-settings" type="button">本地配置</button>
+    </header>
+
+    <main class="layout">
+      <section class="dialog-panel">
+        <div id="config-banner" class="banner hidden" role="status"></div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chat-form" class="composer">
+          <textarea id="chat-input" rows="3" placeholder="例如：创建一个名为 rain-letter 的项目，并把 start.txt 改成一场雨夜对话。"></textarea>
+          <button type="submit">发送</button>
+        </form>
+      </section>
+      <aside class="side-panel">
+        <h2>本地项目</h2>
+        <ul id="project-list"></ul>
+      </aside>
+    </main>
+
+    <dialog id="settings-dialog">
+      <form id="settings-form" method="dialog">
+        <h2>本地 API key 与模型</h2>
+        <p class="hint">密钥只保存在这台机器的用户目录，不会写进仓库，也不会写进游戏项目。</p>
+        <div id="settings-fields"></div>
+        <div class="dialog-actions">
+          <button value="cancel" type="submit" formnovalidate>关闭</button>
+          <button id="save-settings" type="button">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

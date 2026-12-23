@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  --bg: #14110f;
+  --panel: #221c18;
+  --line: #3b312b;
+  --text: #f4ece4;
+  --muted: #b7a89c;
+  --accent: #d9784a;
+  --danger: #e8b298;
+  font-family: "Iowan Old Style", "Songti SC", serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #2a211c, var(--bg) 46%);
+  color: var(--text);
+}
+.topbar, .layout, dialog { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 28px 0 12px;
+}
+.eyebrow { margin: 0; color: var(--muted); letter-spacing: 0.12em; font-size: 12px; }
+h1, h2 { margin: 4px 0 0; font-weight: 600; }
+button, textarea, input, select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+.dialog-panel, .side-panel, dialog {
+  background: color-mix(in srgb, var(--panel) 92%, black);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.dialog-panel { padding: 16px; min-height: 70vh; display: flex; flex-direction: column; }
+.side-panel { padding: 16px; }
+.messages { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 12px; padding: 8px 0 16px; }
+.bubble { padding: 12px 14px; border-radius: 14px; max-width: 90%; white-space: pre-wrap; }
+.bubble.user { align-self: flex-end; background: #3a2a22; }
+.bubble.assistant { align-self: flex-start; background: #2b2420; }
+.bubble.system { align-self: stretch; background: #3a241c; color: var(--danger); }
+.composer { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+textarea, input, select {
+  width: 100%;
+  background: #171310;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+.banner { background: #3a241c; color: var(--danger); padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; }
+.hidden { display: none; }
+dialog { padding: 0; color: var(--text); }
+dialog form { padding: 20px; }
+.hint, .side-panel li { color: var(--muted); }
+.field { display: grid; gap: 6px; margin: 12px 0; }
+.group { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 16px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.dialog-actions button[value="cancel"] { background: transparent; border: 1px solid var(--line); }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+}

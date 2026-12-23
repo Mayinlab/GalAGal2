@@ -229,6 +229,7 @@ hotfix/* 从 main 或 version/x.y 拉出，修完后合回来源分支，再回�
 - `.env`、`.env.*`
 - 本机 API key、token、证书和密钥库，例如 `*.pem`、`*.p12`、`*.keystore`、`*.jks`
 - 本机密钥文件，例如 `secrets.json`、`api-keys.json`、`credentials.json`
+- 本机 GalAGal 配置目录 `.galagal/`
 
 可以提交不含真实密钥的示例文件，例如 `.env.example`。GalAGal2 的密钥只存在使用者本机，不进入仓库。
 

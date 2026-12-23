@@ -375,3 +375,58 @@ test('MCP server lists tools and creates a project', async () => {
     child.kill();
   }
 });
+
+test('MCP server accepts newline-delimited JSON used by DSH', async () => {
+  const workspaceRoot = tempWorkspace();
+  const child = spawn(process.execPath, [path.resolve(TEST_DIR, '..', 'bin', 'mcp.js')], {
+    stdio: ['pipe', 'pipe', 'pipe'],
+  });
+
+  const pending = new Map();
+  let buffer = '';
+  child.stdout.on('data', (chunk) => {
+    buffer += chunk.toString('utf8');
+    while (true) {
+      const newline = buffer.indexOf('\n');
+      if (newline < 0) return;
+      const line = buffer.slice(0, newline).trim();
+      buffer = buffer.slice(newline + 1);
+      if (!line) continue;
+      const message = JSON.parse(line);
+      const waiter = pending.get(message.id);
+      if (waiter) {
+        pending.delete(message.id);
+        waiter(message);
+      }
+    }
+  });
+
+  function rpc(id, method, params) {
+    child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id, method, params })}\n`);
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`MCP timeout for ${method}`)), 5000);
+      pending.set(id, (message) => {
+        clearTimeout(timer);
+        resolve(message);
+      });
+    });
+  }
+
+  try {
+    const initialized = await rpc(1, 'initialize', {
+      protocolVersion: '2024-11-05',
+      capabilities: {},
+      clientInfo: { name: 'dsh-test', version: '1.0.0' },
+    });
+    assert.equal(initialized.result.serverInfo.name, 'galagal-webgal-engine');
+    const created = await rpc(2, 'tools/call', {
+      name: 'createProject',
+      arguments: { workspaceRoot, projectId: 'mcp-ndjson', name: 'NDJSON Demo' },
+    });
+    const body = JSON.parse(created.result.content[0].text);
+    assert.equal(body.ok, true);
+    assert.equal(body.data.projectId, 'mcp-ndjson');
+  } finally {
+    child.kill();
+  }
+});

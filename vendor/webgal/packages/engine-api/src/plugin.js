@@ -193,6 +193,54 @@ const TOOL_SCHEMAS = {
       },
     },
   },
+  readConfig: {
+    description: 'Read a project config.txt file.',
+    inputSchema: {
+      type: 'object',
+      required: ['projectId'],
+      properties: {
+        workspaceRoot: { type: 'string' },
+        projectId: { type: 'string' },
+      },
+    },
+  },
+  writeConfig: {
+    description: 'Write a project config.txt file.',
+    inputSchema: {
+      type: 'object',
+      required: ['projectId', 'text'],
+      properties: {
+        workspaceRoot: { type: 'string' },
+        projectId: { type: 'string' },
+        text: { type: 'string' },
+      },
+    },
+  },
+  readProjectFile: {
+    description: 'Read a text file inside a project.',
+    inputSchema: {
+      type: 'object',
+      required: ['projectId', 'relativePath'],
+      properties: {
+        workspaceRoot: { type: 'string' },
+        projectId: { type: 'string' },
+        relativePath: { type: 'string' },
+      },
+    },
+  },
+  writeProjectFile: {
+    description: 'Write a text file inside a project.',
+    inputSchema: {
+      type: 'object',
+      required: ['projectId', 'relativePath', 'text'],
+      properties: {
+        workspaceRoot: { type: 'string' },
+        projectId: { type: 'string' },
+        relativePath: { type: 'string' },
+        text: { type: 'string' },
+      },
+    },
+  },
 };
 
 export function createEnginePlugin() {

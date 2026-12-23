@@ -1,0 +1,24 @@
+{
+  "name": "galagal-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local GalAGal settings window and DSH dialog",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "start": "node ./src/server.mjs",
+    "test": "node --test ./test/*.test.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.3.0-rc.5",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.5"
+  },
+  "allowScripts": {
+    "@deepseek-ai/dsh-subprocess-local@0.3.0-rc.5": true,
+    "koffi@3.1.1": true,
+    "node-pty@1.2.0-beta.15": true,
+    "protobufjs@7.6.6": true
+  }
+}

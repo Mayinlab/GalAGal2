@@ -4,6 +4,16 @@ Imported as source snapshots. Nested `.git` directories were omitted.
 
 GalAGal later added `vendor/webgal/packages/engine-api`, a Node API for AI, skills, MCP, and plugins. That package is MPL-2.0, matching WebGAL. Existing WebGAL playback sources and license files stay in place.
 
+## DeepSeek Harness
+
+DSH is pinned as an npm dependency of `apps/studio`, not vendored as a source tree.
+
+- Upstream: https://github.com/deepseek-ai/deepseek-harness
+- Tag: `dsh-v0.3.0-rc.5`
+- Commit: `42235f1263a2e7bd2e07617d27f498dcbb77a261`
+- npm: `@deepseek-ai/dsh@0.3.0-rc.5`
+- License: MIT
+
 ## WebGAL
 
 - Upstream: https://github.com/OpenWebGAL/WebGAL

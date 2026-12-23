@@ -109,7 +109,7 @@ node ./bin/cli.js writeScene --json '{"workspaceRoot":"/tmp/galagal-games","proj
 node ./bin/mcp.js
 ```
 
-The MCP server uses the same functions. Tools match the method names above.
+The MCP server uses the same functions. Tools match the method names above. Stdio accepts Content-Length frames and newline-delimited JSON. DSH and the official MCP SDK use newline-delimited JSON.
 
 ## Plugin
 
