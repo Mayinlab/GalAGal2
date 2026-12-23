@@ -9,12 +9,15 @@ import {
 import { ApiExcludeController } from '@nestjs/swagger';
 import { Request, Response } from 'express';
 import * as fs from 'fs/promises';
+import * as http from 'http';
 import * as path from 'path';
 import { UserDataService } from './user-data.service';
+import { EngineApiBridge } from '../engine-api/engine-api.bridge';
 
 @ApiExcludeController()
 @Controller()
 export class LogicalStaticController {
+  constructor(private readonly engineApi?: EngineApiBridge) {}
   @Get()
   async getEditorIndex(@Res() res: Response) {
     return this.sendPublicFile('index.html', res);
@@ -112,6 +115,17 @@ export class LogicalStaticController {
     const gameName = decodeURI(rawGameName);
     const filePath = this.normalizeRequestPath(rawFilePath);
     const requestPath = filePath === '' ? 'index.html' : filePath;
+    if (this.engineApi) {
+      try {
+        const preview = await this.engineApi.startPreview(gameName);
+        const proxied = await this.proxyPreview(preview.port, requestPath, res);
+        if (proxied) {
+          return;
+        }
+      } catch {
+        // Fall back to the on-disk game files when preview cannot start.
+      }
+    }
     const gameRoot = UserDataService.getGameRoot(gameName);
     const engineRoot = UserDataService.getEngineTemplateRoot();
     const gameIndex = path.join(gameRoot, 'index.html');
@@ -236,5 +250,36 @@ export class LogicalStaticController {
       .stat(targetPath)
       .then((stat) => stat.isFile())
       .catch(() => false);
+  }
+
+  private proxyPreview(
+    port: number,
+    requestPath: string,
+    res: Response,
+  ): Promise<boolean> {
+    return new Promise((resolve) => {
+      const req = http.get(
+        {
+          hostname: '127.0.0.1',
+          port,
+          path: `/${requestPath}`,
+        },
+        (previewRes) => {
+          if ((previewRes.statusCode ?? 500) >= 400) {
+            previewRes.resume();
+            resolve(false);
+            return;
+          }
+          res.status(previewRes.statusCode ?? 200);
+          const contentType = previewRes.headers['content-type'];
+          if (contentType) {
+            res.setHeader('Content-Type', contentType);
+          }
+          previewRes.pipe(res);
+          previewRes.on('end', () => resolve(true));
+        },
+      );
+      req.on('error', () => resolve(false));
+    });
   }
 }

@@ -8,9 +8,11 @@ import { AssetsModule } from './Modules/assets/assets.module';
 import { WebGalWebSocketGateway } from './Modules/websocket/websocketGateway';
 import { LspGateway } from './Modules/lsp/gateway';
 import { UserDataModule } from './Modules/user-data/user-data.module';
+import { EngineApiModule } from './Modules/engine-api/engine-api.module';
 
 @Module({
   imports: [
+    EngineApiModule,
     UserDataModule,
     // 代码提示
     // LspModule,

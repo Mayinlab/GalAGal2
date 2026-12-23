@@ -6,6 +6,8 @@ GalAGal2 vendors WebGAL and WebGAL_Terre source so later work can add AI-facing 
 
 `vendor/webgal/packages/engine-api` is the Node interface for AI, skills, MCP, and plugins. Callers can create a local project, write scenes, register assets, start preview, and export a game directory without opening the Terre polish editor. See that package README for methods, errors, CLI, and MCP.
 
+The Terre polish console in `vendor/webgal-terre` uses that same engine API to create projects, edit scenes, replace backgrounds, portraits, voices and BGM, start preview, and export a web game. Set `GALAGAL_WORKSPACE` to share one project directory between the API and the console.
+
 A clean checkout builds the playback runtime with:
 
 ```bash

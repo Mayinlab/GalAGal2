@@ -44,6 +44,7 @@ import {
   TrashDto,
 } from './manage-game.dto';
 import { UserDataService } from '../user-data/user-data.service';
+import { EngineApiBridge } from '../engine-api/engine-api.bridge';
 
 @Controller('api/manageGame')
 @ApiTags('Manage Game')
@@ -52,6 +53,7 @@ export class ManageGameController {
     private readonly webgalFs: WebgalFsService,
     private readonly manageGame: ManageGameService,
     private readonly logger: ConsoleLogger,
+    private readonly engineApi: EngineApiBridge,
   ) {}
 
   @Get('gameList')
@@ -296,11 +298,13 @@ export class ManageGameController {
   @ApiResponse({ status: 200, description: 'Scene edited successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to edit the scene.' })
   async editScene(@Body() editSceneData: EditSceneDto) {
-    const path = this.webgalFs.getPathFromRoot(
-      `/public/games/${editSceneData.gameName}/game/scene/${editSceneData.sceneName}`,
-    );
     const sceneData = JSON.parse(editSceneData.sceneData) as { value: string };
-    return this.webgalFs.updateTextFile(path, sceneData.value);
+    await this.engineApi.writeScene(
+      editSceneData.gameName,
+      editSceneData.sceneName,
+      sceneData.value,
+    );
+    return 'Updated.';
   }
 
   @Post('editTextFile')
@@ -308,6 +312,15 @@ export class ManageGameController {
   @ApiResponse({ status: 200, description: 'File edited successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to edit the file.' })
   async editTextFile(@Body() editTextFileData: EditTextFileDto) {
+    const scenePath = this.engineApi.parseGameScenePath(editTextFileData.path);
+    if (scenePath) {
+      await this.engineApi.writeScene(
+        scenePath.projectId,
+        scenePath.sceneName,
+        editTextFileData.textFile,
+      );
+      return 'Updated.';
+    }
     const path = editTextFileData.path;
     const filePath = this.webgalFs.getPathFromRoot(`public/${path}`);
     return this.webgalFs.updateTextFile(filePath, editTextFileData.textFile);
@@ -375,6 +388,20 @@ export class ManageGameController {
     @UploadedFiles() files,
     @Body() uploadFilesDto: UploadFilesDto,
   ) {
+    const assetTarget = this.engineApi.parseGameAssetUpload(
+      uploadFilesDto.targetDirectory,
+    );
+    if (assetTarget) {
+      for (const file of files) {
+        await this.engineApi.registerUploadedAsset(
+          assetTarget.projectId,
+          assetTarget.folder,
+          file.originalname,
+          file.buffer,
+        );
+      }
+      return true;
+    }
     const fileInfos: IUploadFileInfo[] = files.map((file) => {
       return { fileName: file.originalname, file: file.buffer };
     });

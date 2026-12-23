@@ -3,6 +3,7 @@ import { BadRequestException, ConsoleLogger } from '@nestjs/common';
 import { ManageGameController } from './manage-game.controller';
 import { ManageGameService } from './manage-game.service';
 import { WebgalFsService } from '../webgal-fs/webgal-fs.service';
+import { EngineApiBridge } from '../engine-api/engine-api.bridge';
 
 describe('ManageGameController', () => {
   let controller: ManageGameController;
@@ -25,6 +26,10 @@ describe('ManageGameController', () => {
         { provide: WebgalFsService, useValue: {} },
         { provide: ManageGameService, useValue: manageGameMock },
         { provide: ConsoleLogger, useValue: { log: jest.fn() } },
+        {
+          provide: EngineApiBridge,
+          useValue: { writeScene: jest.fn(), parseGameScenePath: jest.fn() },
+        },
       ],
     }).compile();
 

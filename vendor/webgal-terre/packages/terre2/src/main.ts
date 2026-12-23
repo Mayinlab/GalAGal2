@@ -121,6 +121,9 @@ async function bootstrap() {
   // 在启动应用前确保模板文件存在
   await ensureTemplateFiles();
   await UserDataService.initialize();
+  if (!process.env.GALAGAL_WORKSPACE) {
+    process.env.GALAGAL_WORKSPACE = UserDataService.getGameRoot();
+  }
 
   const app = await NestFactory.create(AppModule);
 

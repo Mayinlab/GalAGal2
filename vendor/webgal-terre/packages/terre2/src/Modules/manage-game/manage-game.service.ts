@@ -1,4 +1,4 @@
-import { ConsoleLogger, Injectable } from '@nestjs/common';
+import { BadRequestException, ConsoleLogger, Injectable } from '@nestjs/common';
 import { _open } from '../../util/open';
 import { IFileInfo, WebgalFsService } from '../webgal-fs/webgal-fs.service';
 import * as process from 'process';
@@ -21,30 +21,28 @@ import { join } from 'path';
 import {
   createAnimationEntity,
   createCharacterEntity,
-  createSceneEntity,
+  normalizeEntityRelativePath,
+  normalizeGameDirName,
 } from './game-entity-creator';
+import { EngineApiBridge } from '../engine-api/engine-api.bridge';
 
 @Injectable()
 export class ManageGameService {
   constructor(
     private readonly logger: ConsoleLogger,
     private readonly webgalFs: WebgalFsService,
+    private readonly engineApi: EngineApiBridge,
   ) {}
 
   /**
    * 获取游戏列表
    */
   async getGameList(): Promise<GameInfoDto[]> {
-    // 如果游戏文件夹不存在就创建
-    if (!(await this.webgalFs.existsDir('public/games')))
-      await this.webgalFs.mkdir('public', 'games');
-    const path = this.webgalFs.getPathFromRoot(`public/games`);
-    const dirInfo = await this.webgalFs.getDirInfo(path);
-    const gameList: Promise<GameInfoDto>[] = dirInfo
-      .filter((item) => item.isDir)
-      .map(async (item): Promise<GameInfoDto> => {
+    const listed = await this.engineApi.listProjects();
+    const gameList: Promise<GameInfoDto>[] = listed.projects.map(
+      async (project): Promise<GameInfoDto> => {
         try {
-          const gameDir = item.name;
+          const gameDir = project.projectId;
           const gameConfig = await this.getGameConfig(gameDir);
           let templateConfig: TemplateConfigDto = null;
           const configFilePath = this.webgalFs.getPathFromRoot(
@@ -57,15 +55,16 @@ export class ManageGameService {
             templateConfig = JSON.parse(templateConfigString as string);
           }
           return {
-            name: gameConfig.Game_name,
-            dir: item.name,
+            name: gameConfig.Game_name || project.name,
+            dir: gameDir,
             cover: gameConfig.Title_img,
             template: templateConfig,
           };
         } catch (_) {
           return null;
         }
-      });
+      },
+    );
     return (await Promise.all(gameList)).filter((e) => e !== null);
   }
 
@@ -95,26 +94,31 @@ export class ManageGameService {
     const { gameName, gameDir, derivative, templateDir, ignoreTemplate } =
       createGameData;
     WebgalFsService.assertValidDirectoryName(gameDir, 'Game directory');
-    // 检查是否存在这个游戏
-    // 忽略大小写：Windows/macOS 文件系统不区分大小写，test 会写入已有的 Test 目录
-    const checkDir = await this.webgalFs.getDirInfo(
-      this.webgalFs.getPathFromRoot(`/public/games`),
+    const listed = await this.engineApi.listProjects();
+    const isThisGameExist = listed.projects.some(
+      (project) => project.projectId.toLowerCase() === gameDir.toLowerCase(),
     );
-    let isThisGameExist = false;
-    checkDir.forEach((e) => {
-      const info: IFileInfo = e as IFileInfo;
-      if (info.name.toLowerCase() === gameDir.toLowerCase() && info.isDir) {
-        isThisGameExist = true;
-      }
-    });
     if (isThisGameExist) {
       return false;
     }
-    // 创建文件夹
-    await this.webgalFs.mkdir(
-      this.webgalFs.getPathFromRoot('/public/games'),
-      gameDir,
-    );
+    const templateGamePath =
+      derivative || ignoreTemplate
+        ? undefined
+        : this.webgalFs.getPathFromRoot(
+            '/assets/templates/WebGAL_Template/game/',
+          );
+    try {
+      await this.engineApi.createProject({
+        projectId: gameDir,
+        name: gameName,
+        templateGamePath,
+      });
+    } catch (error) {
+      if ((error as { code?: string }).code === 'PROJECT_EXISTS') {
+        return false;
+      }
+      throw error;
+    }
     if (derivative) {
       await this.webgalFs.copy(
         this.webgalFs.getPathFromRoot(
@@ -122,20 +126,14 @@ export class ManageGameService {
         ),
         this.webgalFs.getPathFromRoot(`/public/games/${gameDir}/`),
       );
-    } else {
-      await this.webgalFs.copy(
+      await this.webgalFs.replaceTextFile(
         this.webgalFs.getPathFromRoot(
-          '/assets/templates/WebGAL_Template/game/',
+          `/public/games/${gameDir}/game/config.txt`,
         ),
-        this.webgalFs.getPathFromRoot(`/public/games/${gameDir}/game/`),
+        /Game_name:.*?;/,
+        `Game_name:${gameName};`,
       );
     }
-
-    await this.webgalFs.replaceTextFile(
-      this.webgalFs.getPathFromRoot(`/public/games/${gameDir}/game/config.txt`),
-      /Game_name:.*?;/,
-      `Game_name:${gameName};`,
-    );
 
     // 应用模板时删除原有模板
     if (!ignoreTemplate) {
@@ -239,7 +237,20 @@ export class ManageGameService {
   }
 
   async createNewScene(gameName: string, sceneName: string): Promise<void> {
-    await createSceneEntity(this.webgalFs, gameName, sceneName);
+    const validGame = normalizeGameDirName(gameName);
+    const relativeScene = normalizeEntityRelativePath(sceneName, '.txt');
+    try {
+      await this.engineApi.readScene(validGame, `${relativeScene}.txt`);
+      throw new BadRequestException('Scene already exists');
+    } catch (error) {
+      if (error instanceof BadRequestException) {
+        throw error;
+      }
+      if ((error as { code?: string }).code !== 'SCENE_NOT_FOUND') {
+        throw error;
+      }
+    }
+    await this.engineApi.writeScene(validGame, `${relativeScene}.txt`, '');
   }
 
   async createNewAnimation(
@@ -720,24 +731,14 @@ export class ManageGameService {
       // 导出 Web
       if (ejectPlatform === 'web') {
         const webExportDir = this.webgalFs.getPath(`${exportDir}/web`);
-        await this.webgalFs.mkdir(webExportDir, '');
-        if (!isEngineTemplateExist)
-          await this.webgalFs.copy(
-            this.webgalFs.getPathFromRoot('/assets/templates/WebGAL_Template'),
-            `${webExportDir}/`,
+        await this.engineApi.exportGame(gameName, webExportDir);
+        if (await this.webgalFs.exists(`${webExportDir}/manifest.json`)) {
+          await this.webgalFs.replaceTextFile(
+            `${webExportDir}/manifest.json`,
+            ['WebGAL DEMO', 'WebGAL'],
+            [gameConfig.Description, gameConfig.Game_name],
           );
-        else
-          await this.webgalFs.copy(
-            this.webgalFs.getPathFromRoot(gameRootDir),
-            `${webExportDir}/`,
-          );
-        // 修改 manifest.json
-        await this.webgalFs.replaceTextFile(
-          `${webExportDir}/manifest.json`,
-          ['WebGAL DEMO', 'WebGAL'],
-          [gameConfig.Description, gameConfig.Game_name],
-        );
-        // 复制图标
+        }
         const icons = await this.getIcons(gameName);
         if (icons.platforms.includes('web')) {
           await this.webgalFs.copy(
@@ -747,15 +748,13 @@ export class ManageGameService {
             `${webExportDir}/icons/`,
           );
         }
-        // 复制游戏前尝试删除文件夹，防止游戏素材更改后有多余文件
-        await this.webgalFs.deleteFileOrDirectory(`${webExportDir}/game/`);
-        await this.webgalFs.copy(gameDir, `${webExportDir}/game/`);
-        // 引擎构建产物不再自带 gz，导出 Web 时补齐，供静态服务器按预压缩文件分发
-        await this.webgalFs.gzipFiles(`${webExportDir}/assets`, [
-          '.js',
-          '.css',
-          '.ttf',
-        ]);
+        if (await this.webgalFs.existsDir(`${webExportDir}/assets`)) {
+          await this.webgalFs.gzipFiles(`${webExportDir}/assets`, [
+            '.js',
+            '.css',
+            '.ttf',
+          ]);
+        }
         await _open(webExportDir);
       }
 

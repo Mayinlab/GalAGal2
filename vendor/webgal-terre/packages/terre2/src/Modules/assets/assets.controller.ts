@@ -27,6 +27,7 @@ import {
 } from './assets.dto';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { _open } from '../../util/open';
+import { EngineApiBridge } from '../engine-api/engine-api.bridge';
 
 @Controller('api/assets')
 @ApiTags('Assets')
@@ -34,6 +35,7 @@ export class AssetsController {
   constructor(
     private readonly webgalFs: WebgalFsService,
     private readonly assets: AssetsService,
+    private readonly engineApi: EngineApiBridge,
   ) {}
 
   @Get('readAssets/:readDirPath(*)')
@@ -111,6 +113,20 @@ export class AssetsController {
   @ApiResponse({ status: 200, description: 'Files uploaded successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to upload files.' })
   async upload(@UploadedFiles() files, @Body() uploadFilesDto: UploadFilesDto) {
+    const assetTarget = this.engineApi.parseGameAssetUpload(
+      uploadFilesDto.targetDirectory,
+    );
+    if (assetTarget) {
+      for (const file of files) {
+        await this.engineApi.registerUploadedAsset(
+          assetTarget.projectId,
+          assetTarget.folder,
+          file.originalname,
+          file.buffer,
+        );
+      }
+      return true;
+    }
     const fileInfos: IUploadFileInfo[] = files.map((file) => {
       return { fileName: file.originalname, file: file.buffer };
     });
@@ -178,6 +194,15 @@ export class AssetsController {
   @ApiResponse({ status: 200, description: 'File edited successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to edit the text.' })
   async editTextFile(@Body() editTextFileData: EditTextFileDto) {
+    const scenePath = this.engineApi.parseGameScenePath(editTextFileData.path);
+    if (scenePath) {
+      await this.engineApi.writeScene(
+        scenePath.projectId,
+        scenePath.sceneName,
+        editTextFileData.textFile,
+      );
+      return 'Updated.';
+    }
     const filePath = await this.assets.ensureTextFileParentDir(
       editTextFileData.path,
     );

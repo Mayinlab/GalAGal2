@@ -120,6 +120,35 @@ test('create, open, list, write scene, and register assets', async () => {
   assert.equal(bg.ok && portrait.ok && voice.ok && bgm.ok, true);
 });
 
+test('console-style project, nested scene, and unicode asset names', async () => {
+  const workspaceRoot = tempWorkspace();
+  const created = await createProject({
+    workspaceRoot,
+    projectId: 'My.Game 物語',
+    name: 'A story.',
+  });
+  assert.equal(created.ok, true);
+  const written = await writeScene({
+    workspaceRoot,
+    projectId: 'My.Game 物語',
+    sceneName: 'chapter1/ep1.txt',
+    text: 'Hero:Nested scene.;\nend;\n',
+  });
+  assert.equal(written.ok, true);
+  const opened = await openProject({
+    workspaceRoot,
+    projectId: 'My.Game 物語',
+  });
+  assert.equal(opened.ok, true);
+  assert.equal(opened.data.scenes.includes('chapter1/ep1.txt'), true);
+  const scene = await readScene({
+    workspaceRoot,
+    projectId: 'My.Game 物語',
+    sceneName: 'chapter1/ep1',
+  });
+  assert.match(scene.data.text, /Nested scene/);
+});
+
 test('stable errors for missing project and duplicate create', async () => {
   const workspaceRoot = tempWorkspace();
   const missing = await openProject({ workspaceRoot, projectId: 'missing' });

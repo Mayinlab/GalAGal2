@@ -75,7 +75,7 @@ Every call returns `{ ok: true, data }` or `{ ok: false, error: { code, message,
 | `stopPreview` | `previewId` | `{ stopped: true }` |
 | `exportGame` | `projectId`, `outputDir` | exported directory |
 
-Optional `workspaceRoot` overrides the default workspace. `sceneName` defaults to `start.txt`.
+Optional `workspaceRoot` overrides the default workspace. `sceneName` defaults to `start.txt`. `createProject` also accepts `templateGamePath` to seed a project from an existing WebGAL `game/` directory. Project, scene, and asset names may use the same directory names as the Terre polish console, including spaces and Unicode, as long as they stay inside the workspace.
 
 ### Error codes
 
