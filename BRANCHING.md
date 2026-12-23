@@ -268,9 +268,9 @@ hotfix/* 从 main 或 version/x.y 拉出，修完后合回来源分支，再回�
 
 ## 7. 当前仓库状态
 
-默认分支是 `main`。WebGAL 与 WebGAL_Terre 4.7.0 源码目前在独立工作分支上，对应的拉取请求尚未合并。`develop` 和 `test` 建立之前，新的工作从任务指定的基线拉出；合并方向仍按本文执行，不得把未发布的工作直接当成生产桌面版本。
+默认分支是 `main`。`develop` 已经建立，作为日常集成线。WebGAL 与 WebGAL_Terre 4.7.0 源码，以及 `BRANCHING.md`、`.gitignore`、`AGENTS.md`、`scripts/` 和 `.githooks/`，都在 `develop` 上。`main` 仍是初始提交，未发布的工作不进入 `main`。`test` 尚未建立；有准备送测的内容时，再从 `develop` 建立 `test`。
 
-长期分支建立后，按第 3 节的方向合并。本文件只约束 `Mayinlab/GalAGal2`。
+合并方向仍按本文执行，不得把未发布的工作直接当成生产桌面版本。本文件只约束 `Mayinlab/GalAGal2`。
 
 ## 8. Git 操作前显示规则
 
