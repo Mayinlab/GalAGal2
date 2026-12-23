@@ -91,7 +91,9 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         data: {
           settings: redactSettings(saved),
+          providers: PROVIDERS,
           chatConfigured: chatConfigured(saved),
+          configPrompt: CONFIG_PROMPT,
         },
       });
       return;

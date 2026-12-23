@@ -15,21 +15,47 @@ const GROUPS = [
 
 let state = { settings: null, providers: null, chatConfigured: false, configPrompt: '' };
 
-function addBubble(text, kind) {
+function addBubble(text, kind, { configPrompt = false } = {}) {
   const bubble = document.createElement('div');
   bubble.className = `bubble ${kind}`;
   bubble.textContent = text;
+  if (configPrompt) {
+    bubble.dataset.configPrompt = 'true';
+  }
   messagesEl.append(bubble);
   messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function clearConfigPromptBubbles() {
+  for (const bubble of messagesEl.querySelectorAll('[data-config-prompt="true"]')) {
+    bubble.remove();
+  }
+}
+
+function applyConfiguredState(next) {
+  state = {
+    ...state,
+    ...next,
+    settings: next.settings ?? state.settings,
+    providers: next.providers ?? state.providers,
+    chatConfigured: Boolean(next.chatConfigured),
+    configPrompt: next.configPrompt ?? state.configPrompt,
+  };
+  renderBanner();
+  if (state.chatConfigured) {
+    clearConfigPromptBubbles();
+  }
 }
 
 function renderBanner() {
   if (state.chatConfigured) {
     bannerEl.classList.add('hidden');
+    bannerEl.hidden = true;
     bannerEl.textContent = '';
     return;
   }
   bannerEl.classList.remove('hidden');
+  bannerEl.hidden = false;
   bannerEl.textContent = state.configPrompt;
 }
 
@@ -63,8 +89,7 @@ function renderSettingsForm() {
 
 async function refresh() {
   const settingsRes = await fetch('/api/settings').then((res) => res.json());
-  state = settingsRes.data;
-  renderBanner();
+  applyConfiguredState(settingsRes.data);
   const projectsRes = await fetch('/api/projects').then((res) => res.json());
   const projects = projectsRes.data?.projects || [];
   projectListEl.innerHTML = projects.length
@@ -89,11 +114,14 @@ document.querySelector('#save-settings').addEventListener('click', async () => {
       apiKey: data.get(`${group.key}.apiKey`),
     };
   }
-  await fetch('/api/settings', {
+  const saved = await fetch('/api/settings', {
     method: 'PUT',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ settings }),
-  });
+  }).then((res) => res.json());
+  if (saved.ok) {
+    applyConfiguredState(saved.data);
+  }
   settingsDialog.close();
   await refresh();
 });
@@ -111,7 +139,9 @@ chatForm.addEventListener('submit', async (event) => {
   });
   const payload = await response.json();
   if (!payload.ok) {
-    addBubble(payload.error?.message || '生成失败', 'system');
+    addBubble(payload.error?.message || '生成失败', 'system', {
+      configPrompt: payload.error?.code === 'CONFIG_REQUIRED',
+    });
     if (payload.error?.code === 'CONFIG_REQUIRED') {
       renderSettingsForm();
       settingsDialog.showModal();
@@ -125,5 +155,5 @@ chatForm.addEventListener('submit', async (event) => {
 
 await refresh();
 if (!state.chatConfigured) {
-  addBubble(state.configPrompt, 'system');
+  addBubble(state.configPrompt, 'system', { configPrompt: true });
 }

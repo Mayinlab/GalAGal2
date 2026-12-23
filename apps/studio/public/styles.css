@@ -64,7 +64,7 @@ textarea, input, select {
   padding: 10px;
 }
 .banner { background: #3a241c; color: var(--danger); padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; }
-.hidden { display: none; }
+.hidden, [hidden] { display: none !important; }
 dialog { padding: 0; color: var(--text); }
 dialog form { padding: 20px; }
 .hint, .side-panel li { color: var(--muted); }
