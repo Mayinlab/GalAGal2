@@ -44,6 +44,7 @@ import {
   TrashDto,
 } from './manage-game.dto';
 import { UserDataService } from '../user-data/user-data.service';
+import { EngineApiBridge } from '../engine-api/engine-api.bridge';
 
 @Controller('api/manageGame')
 @ApiTags('Manage Game')
@@ -52,6 +53,7 @@ export class ManageGameController {
     private readonly webgalFs: WebgalFsService,
     private readonly manageGame: ManageGameService,
     private readonly logger: ConsoleLogger,
+    private readonly engineApi: EngineApiBridge,
   ) {}
 
   @Get('gameList')
@@ -213,6 +215,15 @@ export class ManageGameController {
   @ApiResponse({ status: 400, description: 'Failed to rename the file.' })
   @ApiBody({ type: EditFileNameDto, description: 'File renaming data' })
   async editFileName(@Body() editFileNameData: EditFileNameDto) {
+    const gamePath = this.engineApi.parseGameProjectPath(editFileNameData.path);
+    if (gamePath) {
+      await this.engineApi.call('renameProjectPath', {
+        projectId: gamePath.projectId,
+        relativePath: gamePath.relativePath,
+        newName: editFileNameData.newName,
+      });
+      return 'File renamed!';
+    }
     return await this.webgalFs.renameFile(
       editFileNameData.path,
       editFileNameData.newName,
@@ -225,6 +236,14 @@ export class ManageGameController {
   @ApiResponse({ status: 400, description: 'Failed to delete the file.' })
   @ApiBody({ type: DeleteFileDto, description: 'File deletion data' })
   async deleteFile(@Body() deleteFileData: DeleteFileDto) {
+    const gamePath = this.engineApi.parseGameProjectPath(deleteFileData.path);
+    if (gamePath) {
+      await this.engineApi.call('deleteProjectPath', {
+        projectId: gamePath.projectId,
+        relativePath: gamePath.relativePath,
+      });
+      return 'File Deleted';
+    }
     return await this.webgalFs.deleteFile(deleteFileData.path);
   }
 
@@ -296,11 +315,13 @@ export class ManageGameController {
   @ApiResponse({ status: 200, description: 'Scene edited successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to edit the scene.' })
   async editScene(@Body() editSceneData: EditSceneDto) {
-    const path = this.webgalFs.getPathFromRoot(
-      `/public/games/${editSceneData.gameName}/game/scene/${editSceneData.sceneName}`,
-    );
     const sceneData = JSON.parse(editSceneData.sceneData) as { value: string };
-    return this.webgalFs.updateTextFile(path, sceneData.value);
+    await this.engineApi.writeScene(
+      editSceneData.gameName,
+      editSceneData.sceneName,
+      sceneData.value,
+    );
+    return 'Updated.';
   }
 
   @Post('editTextFile')
@@ -308,6 +329,13 @@ export class ManageGameController {
   @ApiResponse({ status: 200, description: 'File edited successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to edit the file.' })
   async editTextFile(@Body() editTextFileData: EditTextFileDto) {
+    const written = await this.engineApi.writeGameText(
+      editTextFileData.path,
+      editTextFileData.textFile,
+    );
+    if (written) {
+      return 'Updated.';
+    }
     const path = editTextFileData.path;
     const filePath = this.webgalFs.getPathFromRoot(`public/${path}`);
     return this.webgalFs.updateTextFile(filePath, editTextFileData.textFile);
@@ -340,10 +368,10 @@ export class ManageGameController {
     description: 'Failed to get the game configuration.',
   })
   async getGameConfig(@Param('gameName') gameName: string) {
-    const configFilePath = this.webgalFs.getPathFromRoot(
-      `/public/games/${decodeURI(gameName)}/game/config.txt`,
-    );
-    return this.webgalFs.readTextFile(configFilePath);
+    const config = (await this.engineApi.call('readConfig', {
+      projectId: decodeURI(gameName),
+    })) as { text: string };
+    return config.text;
   }
 
   @Post('setGameConfig')
@@ -357,13 +385,11 @@ export class ManageGameController {
     description: 'Failed to set the game configuration.',
   })
   async setGameConfig(@Body() gameConfigData: GameConfigDto) {
-    const configFilePath = this.webgalFs.getPathFromRoot(
-      `/public/games/${gameConfigData.gameName}/game/config.txt`,
-    );
-    return this.webgalFs.updateTextFile(
-      configFilePath,
-      gameConfigData.newConfig,
-    );
+    await this.engineApi.call('writeConfig', {
+      projectId: gameConfigData.gameName,
+      text: gameConfigData.newConfig,
+    });
+    return 'Updated.';
   }
 
   @Post('uploadFiles')
@@ -375,6 +401,16 @@ export class ManageGameController {
     @UploadedFiles() files,
     @Body() uploadFilesDto: UploadFilesDto,
   ) {
+    if (this.engineApi.parseGameProjectPath(uploadFilesDto.targetDirectory)) {
+      for (const file of files) {
+        await this.engineApi.writeGameBinary(
+          uploadFilesDto.targetDirectory,
+          file.originalname,
+          file.buffer,
+        );
+      }
+      return true;
+    }
     const fileInfos: IUploadFileInfo[] = files.map((file) => {
       return { fileName: file.originalname, file: file.buffer };
     });
@@ -386,6 +422,15 @@ export class ManageGameController {
   @ApiResponse({ status: 200, description: 'Directory created successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to create directory.' })
   async mkDir(@Body() fileOperationDto: MkDirDto) {
+    const logicalPath = `${fileOperationDto.source}/${fileOperationDto.name}`;
+    const gamePath = this.engineApi.parseGameProjectPath(logicalPath);
+    if (gamePath) {
+      await this.engineApi.call('createProjectFolder', {
+        projectId: gamePath.projectId,
+        relativePath: gamePath.relativePath,
+      });
+      return true;
+    }
     await this.webgalFs.mkdir(
       this.webgalFs.getPathFromRoot(fileOperationDto.source),
       fileOperationDto.name,
@@ -404,9 +449,10 @@ export class ManageGameController {
     description: 'Failed to delete the file or directory.',
   })
   async delete(@Body() deleteDto: DeleteDto) {
-    return this.webgalFs.deleteFileOrDirectory(
-      this.webgalFs.getPathFromRoot(`public/games/${deleteDto.gameName}`),
-    );
+    await this.engineApi.call('deleteProject', {
+      projectId: deleteDto.gameName,
+    });
+    return true;
   }
 
   @Post('rename')
@@ -424,12 +470,11 @@ export class ManageGameController {
       fileOperationDto.newName,
       'Game directory',
     );
-    return this.webgalFs.renameFile(
-      this.webgalFs.getPathFromRoot(
-        `public/games/${fileOperationDto.gameName}`,
-      ),
-      fileOperationDto.newName,
-    );
+    await this.engineApi.call('renameProject', {
+      projectId: fileOperationDto.gameName,
+      newProjectId: fileOperationDto.newName,
+    });
+    return 'File renamed!';
   }
 
   @Post('trash')
@@ -443,13 +488,10 @@ export class ManageGameController {
     description: 'Failed to trash the file or directory.',
   })
   async trash(@Body() trashDto: TrashDto) {
-    const result = await this.webgalFs.trashFileOrDirectory(
-      this.webgalFs.getPathFromRoot(`public/games/${trashDto.gameName}`),
-    );
-    if (!result) {
-      throw new BadRequestException('Failed to trash the file or directory.');
-    }
-    return result;
+    await this.engineApi.call('deleteProject', {
+      projectId: trashDto.gameName,
+    });
+    return true;
   }
 
   @Get('getIcons/:gameDir')
@@ -472,16 +514,10 @@ export class ManageGameController {
     description: 'Flowchart file not found.',
   })
   async getFlowchart(@Param('gameName') gameName: string) {
-    const flowchartPath = this.webgalFs.getPathFromRoot(
-      `/public/games/${decodeURI(gameName)}/game/flowchart.json`,
-    );
-    if (await this.webgalFs.exists(flowchartPath)) {
-      const content = await this.webgalFs.readTextFile(flowchartPath);
-      return content;
-    } else {
-      // Return default empty flowchart structure
-      return JSON.stringify({ flowcharts: [] }, null, 2);
-    }
+    const flowchart = (await this.engineApi.call('readFlowchart', {
+      projectId: decodeURI(gameName),
+    })) as { text: string };
+    return flowchart.text;
   }
 
   @Post('setFlowchart/:gameName')
@@ -503,12 +539,10 @@ export class ManageGameController {
     @Param('gameName') gameName: string,
     @Body() flowchartData: SetFlowchartDto,
   ) {
-    const flowchartPath = this.webgalFs.getPathFromRoot(
-      `/public/games/${decodeURI(gameName)}/game/flowchart.json`,
-    );
-    return this.webgalFs.updateTextFile(
-      flowchartPath,
-      flowchartData.flowchartContent,
-    );
+    await this.engineApi.call('writeFlowchart', {
+      projectId: decodeURI(gameName),
+      text: flowchartData.flowchartContent,
+    });
+    return 'Updated.';
   }
 }

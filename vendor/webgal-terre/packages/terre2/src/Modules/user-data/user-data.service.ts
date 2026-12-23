@@ -78,7 +78,10 @@ export class UserDataService {
   }
 
   static getGameRoot(gameName?: string) {
-    const base = path.join(this.getState().activeUserDataRoot, 'games');
+    const workspace = process.env.GALAGAL_WORKSPACE?.trim();
+    const base = workspace
+      ? path.resolve(workspace)
+      : path.join(this.getState().activeUserDataRoot, 'games');
     return gameName ? this.safeResolve(base, gameName) : base;
   }
 
@@ -143,14 +146,18 @@ export class UserDataService {
     if (!state) {
       return this.isPathInside(process.cwd(), pathToCheck);
     }
-    return [
+    const roots = [
       state.appRoot,
       state.activeUserDataRoot,
       state.configRoot,
       state.portableDataRoot,
       state.defaultUserDataRoot,
       state.configuredUserDataRoot,
-    ].some((root) => this.isPathInside(root, pathToCheck));
+    ];
+    if (process.env.GALAGAL_WORKSPACE?.trim()) {
+      roots.push(path.resolve(process.env.GALAGAL_WORKSPACE));
+    }
+    return roots.some((root) => this.isPathInside(root, pathToCheck));
   }
 
   static resolveLogicalPath(rawPath: string) {

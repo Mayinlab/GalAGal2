@@ -39,10 +39,22 @@ export async function listScenes(input = {}) {
     const workspaceRoot = resolveWorkspaceRoot(input.workspaceRoot);
     requireProject(workspaceRoot, input.projectId);
     const sceneDir = path.join(gameDir(workspaceRoot, input.projectId), 'scene');
-    const scenes = fs
-      .readdirSync(sceneDir)
-      .filter((name) => name.endsWith('.txt'))
-      .sort();
+    const scenes = [];
+    const walk = (dir, prefix = '') => {
+      if (!pathExists(dir)) {
+        return;
+      }
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+        if (entry.isDirectory()) {
+          walk(path.join(dir, entry.name), relative);
+        } else if (entry.isFile() && entry.name.endsWith('.txt')) {
+          scenes.push(relative);
+        }
+      }
+    };
+    walk(sceneDir);
+    scenes.sort();
     return { projectId: input.projectId, scenes };
   });
 }
@@ -78,6 +90,7 @@ export async function writeScene(input = {}) {
       );
     }
     const filePath = scenePath(workspaceRoot, input.projectId, sceneName);
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
     fs.writeFileSync(filePath, text, 'utf8');
     touchProject(workspaceRoot, input.projectId);
     const parsed = parseSceneText(text, sceneName);

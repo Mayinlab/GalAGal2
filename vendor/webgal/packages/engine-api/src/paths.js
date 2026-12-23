@@ -39,9 +39,43 @@ export const PROJECT_FOLDERS = [
   'template',
 ];
 
-const PROJECT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
-const SCENE_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
-const FILE_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,191}$/;
+const INVALID_NAME_CHARS = /[\/\\:\*\?"<>\|\0]/;
+const MAX_PROJECT_ID_LENGTH = 128;
+const MAX_SCENE_SEGMENT_LENGTH = 128;
+const MAX_FILE_NAME_LENGTH = 192;
+
+function assertSafeName(value, label, maxLength) {
+  if (typeof value !== 'string') {
+    throw new EngineError(
+      ERROR_CODES.INVALID_ARGUMENT,
+      `${label} must be a string.`,
+      { [label]: value },
+    );
+  }
+  const trimmed = value.trim();
+  if (trimmed === '' || trimmed === '.' || trimmed === '..') {
+    throw new EngineError(
+      ERROR_CODES.INVALID_ARGUMENT,
+      `${label} is required.`,
+      { [label]: value },
+    );
+  }
+  if (trimmed.length > maxLength) {
+    throw new EngineError(
+      ERROR_CODES.INVALID_ARGUMENT,
+      `${label} is too long.`,
+      { [label]: value },
+    );
+  }
+  if (/[. ]$/.test(trimmed) || INVALID_NAME_CHARS.test(trimmed)) {
+    throw new EngineError(
+      ERROR_CODES.INVALID_ARGUMENT,
+      `${label} contains invalid characters.`,
+      { [label]: value },
+    );
+  }
+  return trimmed;
+}
 
 export function defaultWorkspaceRoot() {
   if (process.env.GALAGAL_WORKSPACE) {
@@ -64,14 +98,7 @@ export function resolveWorkspaceRoot(workspaceRoot) {
 }
 
 export function assertProjectId(projectId) {
-  if (typeof projectId !== 'string' || !PROJECT_ID_RE.test(projectId)) {
-    throw new EngineError(
-      ERROR_CODES.INVALID_ARGUMENT,
-      'projectId must be 1-64 characters of letters, digits, dot, underscore, or hyphen, and must start with a letter or digit.',
-      { projectId },
-    );
-  }
-  return projectId;
+  return assertSafeName(projectId, 'projectId', MAX_PROJECT_ID_LENGTH);
 }
 
 export function normalizeSceneName(sceneName) {
@@ -81,28 +108,31 @@ export function normalizeSceneName(sceneName) {
       'sceneName is required.',
     );
   }
-  const trimmed = sceneName.trim();
+  const trimmed = sceneName.trim().replace(/\\/g, '/');
   const withExt = trimmed.endsWith('.txt') ? trimmed : `${trimmed}.txt`;
-  const base = withExt.slice(0, -4);
-  if (!SCENE_NAME_RE.test(base) || withExt.includes('..')) {
+  const segments = withExt.split('/');
+  if (
+    withExt.startsWith('/') ||
+    segments.some((segment) => segment === '' || segment === '.' || segment === '..')
+  ) {
     throw new EngineError(
       ERROR_CODES.INVALID_ARGUMENT,
-      'sceneName must be a simple file name such as start or start.txt.',
+      'sceneName must be a relative scene path such as start.txt or chapter1/ep1.txt.',
       { sceneName },
     );
   }
-  return withExt;
+  const normalized = segments
+    .map((segment, index) => {
+      const isLast = index === segments.length - 1;
+      const base = isLast ? segment.slice(0, -4) : segment;
+      return assertSafeName(base, 'sceneName', MAX_SCENE_SEGMENT_LENGTH);
+    })
+    .join('/');
+  return `${normalized}.txt`;
 }
 
 export function assertFileName(fileName) {
-  if (typeof fileName !== 'string' || !FILE_NAME_RE.test(fileName) || fileName.includes('..')) {
-    throw new EngineError(
-      ERROR_CODES.INVALID_ARGUMENT,
-      'fileName must be a simple file name without directories.',
-      { fileName },
-    );
-  }
-  return fileName;
+  return assertSafeName(fileName, 'fileName', MAX_FILE_NAME_LENGTH);
 }
 
 export function projectDir(workspaceRoot, projectId) {

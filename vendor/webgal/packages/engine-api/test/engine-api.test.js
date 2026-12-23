@@ -19,6 +19,16 @@ import {
   startPreview,
   stopPreview,
   writeCommands,
+  writeConfig,
+  writeFlowchart,
+  writeAnimation,
+  createAnimation,
+  writeCharacter,
+  createCharacter,
+  readConfig,
+  readFlowchart,
+  readAnimation,
+  readCharacter,
   writeScene,
 } from '../src/index.js';
 import { createEnginePlugin } from '../src/plugin.js';
@@ -118,6 +128,109 @@ test('create, open, list, write scene, and register assets', async () => {
     fileName: 'theme.mp3',
   });
   assert.equal(bg.ok && portrait.ok && voice.ok && bgm.ok, true);
+});
+
+test('console-style project, nested scene, and unicode asset names', async () => {
+  const workspaceRoot = tempWorkspace();
+  const created = await createProject({
+    workspaceRoot,
+    projectId: 'My.Game 物語',
+    name: 'A story.',
+  });
+  assert.equal(created.ok, true);
+  const written = await writeScene({
+    workspaceRoot,
+    projectId: 'My.Game 物語',
+    sceneName: 'chapter1/ep1.txt',
+    text: 'Hero:Nested scene.;\nend;\n',
+  });
+  assert.equal(written.ok, true);
+  const opened = await openProject({
+    workspaceRoot,
+    projectId: 'My.Game 物語',
+  });
+  assert.equal(opened.ok, true);
+  assert.equal(opened.data.scenes.includes('chapter1/ep1.txt'), true);
+  const scene = await readScene({
+    workspaceRoot,
+    projectId: 'My.Game 物語',
+    sceneName: 'chapter1/ep1',
+  });
+  assert.match(scene.data.text, /Nested scene/);
+});
+
+test('config, flowchart, animation, and character writes', async () => {
+  const workspaceRoot = tempWorkspace();
+  const created = await createProject({
+    workspaceRoot,
+    projectId: 'editor-files',
+    name: 'Editor Files',
+  });
+  assert.equal(created.ok, true);
+
+  const config = await writeConfig({
+    workspaceRoot,
+    projectId: 'editor-files',
+    text: 'Game_name:API Config;\n',
+  });
+  assert.equal(config.ok, true);
+  const readBackConfig = await readConfig({
+    workspaceRoot,
+    projectId: 'editor-files',
+  });
+  assert.match(readBackConfig.data.text, /API Config/);
+
+  const flowchart = await writeFlowchart({
+    workspaceRoot,
+    projectId: 'editor-files',
+    text: `${JSON.stringify({ flowcharts: [{ id: 'main', name: 'API Flow' }] }, null, 2)}\n`,
+  });
+  assert.equal(flowchart.ok, true);
+  const readBackFlowchart = await readFlowchart({
+    workspaceRoot,
+    projectId: 'editor-files',
+  });
+  assert.match(readBackFlowchart.data.text, /API Flow/);
+
+  const createdAnimation = await createAnimation({
+    workspaceRoot,
+    projectId: 'editor-files',
+    animationName: 'pulse',
+  });
+  assert.equal(createdAnimation.ok, true);
+  const writtenAnimation = await writeAnimation({
+    workspaceRoot,
+    projectId: 'editor-files',
+    animationName: 'pulse',
+    text: `${JSON.stringify({ version: 2, keyframes: [], name: 'API Pulse' }, null, 2)}\n`,
+  });
+  assert.equal(writtenAnimation.ok, true);
+  const readBackAnimation = await readAnimation({
+    workspaceRoot,
+    projectId: 'editor-files',
+    animationName: 'pulse',
+  });
+  assert.match(readBackAnimation.data.text, /API Pulse/);
+
+  const createdCharacter = await createCharacter({
+    workspaceRoot,
+    projectId: 'editor-files',
+    characterName: 'hero',
+  });
+  assert.equal(createdCharacter.ok, true);
+  const writtenCharacter = await writeCharacter({
+    workspaceRoot,
+    projectId: 'editor-files',
+    characterName: 'hero',
+    text: `${JSON.stringify({ version: 1, name: 'API Hero' }, null, 2)}\n`,
+  });
+  assert.equal(writtenCharacter.ok, true);
+  const readBackCharacter = await readCharacter({
+    workspaceRoot,
+    projectId: 'editor-files',
+    characterName: 'hero',
+  });
+  assert.match(readBackCharacter.data.text, /API Hero/);
 });
 
 test('stable errors for missing project and duplicate create', async () => {

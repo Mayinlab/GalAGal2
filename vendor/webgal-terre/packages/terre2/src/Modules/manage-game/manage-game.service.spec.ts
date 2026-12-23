@@ -6,6 +6,7 @@ import { tmpdir } from 'os';
 import { basename, dirname, join, resolve } from 'path';
 import { ManageGameService } from './manage-game.service';
 import { WebgalFsService } from '../webgal-fs/webgal-fs.service';
+import { EngineApiBridge } from '../engine-api/engine-api.bridge';
 
 jest.mock('trash', () => ({ default: jest.fn() }));
 
@@ -25,6 +26,16 @@ describe('ManageGameService', () => {
           useValue: {
             deleteFileOrDirectory: (target: string) =>
               fs.rm(target, { recursive: true, force: true }),
+          },
+        },
+        {
+          provide: EngineApiBridge,
+          useValue: {
+            listProjects: jest.fn().mockResolvedValue({ projects: [] }),
+            createProject: jest.fn(),
+            exportGame: jest.fn(),
+            writeScene: jest.fn(),
+            readScene: jest.fn(),
           },
         },
       ],
@@ -133,6 +144,10 @@ describe('ManageGameService', () => {
       replaceTextFile: jest.Mock;
       deleteFileOrDirectory: jest.Mock;
     };
+    let engineApi: {
+      listProjects: jest.Mock;
+      createProject: jest.Mock;
+    };
 
     beforeEach(() => {
       webgalFs = {
@@ -143,9 +158,14 @@ describe('ManageGameService', () => {
         replaceTextFile: jest.fn().mockResolvedValue(undefined),
         deleteFileOrDirectory: jest.fn().mockResolvedValue(true),
       };
+      engineApi = {
+        listProjects: jest.fn().mockResolvedValue({ projects: [] }),
+        createProject: jest.fn().mockResolvedValue({ projectId: 'MyGame' }),
+      };
       creationService = new ManageGameService(
         logger,
         webgalFs as unknown as WebgalFsService,
+        engineApi as unknown as EngineApiBridge,
       );
     });
 
@@ -172,8 +192,8 @@ describe('ManageGameService', () => {
           }),
         ).rejects.toThrow(BadRequestException);
 
-        expect(webgalFs.getDirInfo).not.toHaveBeenCalled();
-        expect(webgalFs.mkdir).not.toHaveBeenCalled();
+        expect(engineApi.listProjects).not.toHaveBeenCalled();
+        expect(engineApi.createProject).not.toHaveBeenCalled();
         expect(webgalFs.copy).not.toHaveBeenCalled();
         expect(webgalFs.replaceTextFile).not.toHaveBeenCalled();
       },
@@ -190,12 +210,11 @@ describe('ManageGameService', () => {
           }),
         ).resolves.toBe(true);
 
-        expect(webgalFs.mkdir).toHaveBeenCalledWith('/public/games', gameDir);
-        expect(webgalFs.replaceTextFile).toHaveBeenCalledWith(
-          `/public/games/${gameDir}/game/config.txt`,
-          /Game_name:.*?;/,
-          'Game_name:A story.;',
-        );
+        expect(engineApi.createProject).toHaveBeenCalledWith({
+          projectId: gameDir,
+          name: 'A story.',
+          templateGamePath: undefined,
+        });
       },
     );
 
@@ -223,12 +242,14 @@ describe('ManageGameService', () => {
     });
 
     it('still rejects an existing directory without writing to it', async () => {
-      webgalFs.getDirInfo.mockResolvedValue([{ name: 'MyGame', isDir: true }]);
+      engineApi.listProjects.mockResolvedValue({
+        projects: [{ projectId: 'MyGame', name: 'MyGame' }],
+      });
 
       await expect(
         creationService.createGame({ gameName: 'My game', gameDir: 'mygame' }),
       ).resolves.toBe(false);
-      expect(webgalFs.mkdir).not.toHaveBeenCalled();
+      expect(engineApi.createProject).not.toHaveBeenCalled();
       expect(webgalFs.copy).not.toHaveBeenCalled();
     });
 
@@ -252,7 +273,35 @@ describe('ManageGameService', () => {
         jest
           .spyOn(realFs, 'getPathFromRoot')
           .mockImplementation((path: string) => join(testRoot, path));
-        const realService = new ManageGameService(logger, realFs);
+        process.env.GALAGAL_WORKSPACE = games;
+        const realEngine = {
+          listProjects: async () => ({
+            projects: (await fs.readdir(games, { withFileTypes: true }))
+              .filter((entry) => entry.isDirectory())
+              .map((entry) => ({ projectId: entry.name, name: entry.name })),
+          }),
+          createProject: async ({
+            projectId,
+            name,
+          }: {
+            projectId: string;
+            name?: string;
+          }) => {
+            const gamePath = join(games, projectId, 'game');
+            await fs.mkdir(join(gamePath, 'scene'), { recursive: true });
+            await fs.writeFile(
+              join(gamePath, 'config.txt'),
+              `Game_name:${name ?? projectId};\n`,
+            );
+            await fs.writeFile(join(gamePath, 'scene', 'start.txt'), 'end;\n');
+            return { projectId, name };
+          },
+        };
+        const realService = new ManageGameService(
+          logger,
+          realFs,
+          realEngine as unknown as EngineApiBridge,
+        );
 
         await expect(
           realService.createGame({
@@ -264,7 +313,7 @@ describe('ManageGameService', () => {
         expect(await fs.readdir(games)).toEqual([gameDir]);
         expect(
           await fs.readFile(join(games, gameDir, 'game/config.txt'), 'utf8'),
-        ).toBe('Game_name:A story.;\n');
+        ).toContain('Game_name:A story.;');
       } finally {
         if (
           resolve(dirname(testRoot)) !== resolve(tmpdir()) ||

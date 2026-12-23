@@ -27,6 +27,7 @@ import {
 } from './assets.dto';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { _open } from '../../util/open';
+import { EngineApiBridge } from '../engine-api/engine-api.bridge';
 
 @Controller('api/assets')
 @ApiTags('Assets')
@@ -34,6 +35,7 @@ export class AssetsController {
   constructor(
     private readonly webgalFs: WebgalFsService,
     private readonly assets: AssetsService,
+    private readonly engineApi: EngineApiBridge,
   ) {}
 
   @Get('readAssets/:readDirPath(*)')
@@ -82,9 +84,31 @@ export class AssetsController {
   async createNewFile(
     @Body() createNewFileData: CreateNewFileDto,
   ): Promise<string | void> {
-    const path = this.webgalFs.getPathFromRoot(
-      `public/${createNewFileData.source}/${createNewFileData.name}`,
-    );
+    const logicalPath = `${createNewFileData.source}/${createNewFileData.name}`;
+    const gamePath = this.engineApi.parseGameProjectPath(logicalPath);
+    if (gamePath) {
+      try {
+        await this.engineApi.call('readProjectFile', {
+          projectId: gamePath.projectId,
+          relativePath: gamePath.relativePath,
+        });
+        throw new BadRequestException('Scene already exists');
+      } catch (error) {
+        if (error instanceof BadRequestException) {
+          throw error;
+        }
+        if ((error as { code?: string }).code !== 'FILE_NOT_FOUND') {
+          throw error;
+        }
+      }
+      await this.engineApi.call('writeProjectFile', {
+        projectId: gamePath.projectId,
+        relativePath: gamePath.relativePath,
+        text: '',
+      });
+      return 'created';
+    }
+    const path = this.webgalFs.getPathFromRoot(`public/${logicalPath}`);
 
     if (await this.webgalFs.exists(path)) {
       throw new BadRequestException('Scene already exists');
@@ -98,6 +122,15 @@ export class AssetsController {
   @ApiResponse({ status: 200, description: 'Folder created successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to create Folder.' })
   async createNewFolder(@Body() createNewFolderData: CreateNewFolderDto) {
+    const logicalPath = `${createNewFolderData.source}/${createNewFolderData.name}`;
+    const gamePath = this.engineApi.parseGameProjectPath(logicalPath);
+    if (gamePath) {
+      await this.engineApi.call('createProjectFolder', {
+        projectId: gamePath.projectId,
+        relativePath: gamePath.relativePath,
+      });
+      return true;
+    }
     await this.webgalFs.mkdir(
       this.webgalFs.getPathFromRoot(`public/${createNewFolderData.source}`),
       createNewFolderData.name,
@@ -111,6 +144,16 @@ export class AssetsController {
   @ApiResponse({ status: 200, description: 'Files uploaded successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to upload files.' })
   async upload(@UploadedFiles() files, @Body() uploadFilesDto: UploadFilesDto) {
+    if (this.engineApi.parseGameProjectPath(uploadFilesDto.targetDirectory)) {
+      for (const file of files) {
+        await this.engineApi.writeGameBinary(
+          uploadFilesDto.targetDirectory,
+          file.originalname,
+          file.buffer,
+        );
+      }
+      return true;
+    }
     const fileInfos: IUploadFileInfo[] = files.map((file) => {
       return { fileName: file.originalname, file: file.buffer };
     });
@@ -131,6 +174,14 @@ export class AssetsController {
     description: 'Failed to delete the file or directory.',
   })
   async deleteFileOrDir(@Body() fileOperationDto: DeleteFileOrDirDto) {
+    const gamePath = this.engineApi.parseGameProjectPath(fileOperationDto.source);
+    if (gamePath) {
+      await this.engineApi.call('deleteProjectPath', {
+        projectId: gamePath.projectId,
+        relativePath: gamePath.relativePath,
+      });
+      return true;
+    }
     return this.webgalFs.deleteFileOrDirectory(
       this.webgalFs.getPathFromRoot(`public/${fileOperationDto.source}`),
     );
@@ -147,6 +198,15 @@ export class AssetsController {
     description: 'Failed to rename the file or directory.',
   })
   async rename(@Body() fileOperationDto: RenameFileDto) {
+    const gamePath = this.engineApi.parseGameProjectPath(fileOperationDto.source);
+    if (gamePath) {
+      await this.engineApi.call('renameProjectPath', {
+        projectId: gamePath.projectId,
+        relativePath: gamePath.relativePath,
+        newName: fileOperationDto.newName,
+      });
+      return 'File renamed!';
+    }
     return this.webgalFs.renameFile(
       this.webgalFs.getPathFromRoot(`public/${fileOperationDto.source}`),
       fileOperationDto.newName,
@@ -164,6 +224,14 @@ export class AssetsController {
     description: 'Failed to trash the file or directory.',
   })
   async trashFileOrDir(@Body() fileOperationDto: TrashFileOrDirDto) {
+    const gamePath = this.engineApi.parseGameProjectPath(fileOperationDto.source);
+    if (gamePath) {
+      await this.engineApi.call('deleteProjectPath', {
+        projectId: gamePath.projectId,
+        relativePath: gamePath.relativePath,
+      });
+      return true;
+    }
     const result = await this.webgalFs.trashFileOrDirectory(
       this.webgalFs.getPathFromRoot(`public/${fileOperationDto.source}`),
     );
@@ -178,6 +246,13 @@ export class AssetsController {
   @ApiResponse({ status: 200, description: 'File edited successfully.' })
   @ApiResponse({ status: 400, description: 'Failed to edit the text.' })
   async editTextFile(@Body() editTextFileData: EditTextFileDto) {
+    const written = await this.engineApi.writeGameText(
+      editTextFileData.path,
+      editTextFileData.textFile,
+    );
+    if (written) {
+      return 'Updated.';
+    }
     const filePath = await this.assets.ensureTextFileParentDir(
       editTextFileData.path,
     );
@@ -210,6 +285,13 @@ export class AssetsController {
   @ApiResponse({ status: 400, description: 'Failed to copy the file.' })
   async copyFileWithIncrement(@Body() copyFileDto: CopyFileWithIncrementDto) {
     const { source } = copyFileDto;
+    const gamePath = this.engineApi.parseGameProjectPath(source);
+    if (gamePath) {
+      return this.engineApi.copyGameFileWithIncrement(
+        gamePath.projectId,
+        gamePath.relativePath,
+      );
+    }
     const sourcePath = this.webgalFs.getPathFromRoot(`public/${source}`);
     return this.webgalFs.copyFileWithIncrement(sourcePath);
   }

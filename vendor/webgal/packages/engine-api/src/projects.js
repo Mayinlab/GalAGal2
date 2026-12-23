@@ -13,6 +13,7 @@ import {
   resolveWorkspaceRoot,
   writeJson,
 } from './paths.js';
+import { copyDir } from './runtime.js';
 
 const DEFAULT_START_SCENE = `; Created by GalAGal engine API
 intro:New game;
@@ -58,6 +59,44 @@ function requireProject(workspaceRoot, projectId) {
     );
   }
   return { root, game };
+}
+
+function collectSceneNames(sceneDir, prefix = '') {
+  if (!pathExists(sceneDir)) {
+    return [];
+  }
+  const scenes = [];
+  for (const entry of fs.readdirSync(sceneDir, { withFileTypes: true })) {
+    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      scenes.push(...collectSceneNames(path.join(sceneDir, entry.name), relative));
+      continue;
+    }
+    if (entry.isFile() && entry.name.endsWith('.txt')) {
+      scenes.push(relative);
+    }
+  }
+  return scenes.sort();
+}
+
+function applyTemplateGame(gamePath, templateGamePath, name) {
+  const resolved = path.resolve(templateGamePath);
+  if (!pathExists(resolved) || !fs.statSync(resolved).isDirectory()) {
+    throw new EngineError(
+      ERROR_CODES.INVALID_ARGUMENT,
+      'templateGamePath must be an existing game directory.',
+      { templateGamePath },
+    );
+  }
+  copyDir(resolved, gamePath);
+  const configPath = path.join(gamePath, 'config.txt');
+  if (pathExists(configPath)) {
+    const text = fs.readFileSync(configPath, 'utf8');
+    const next = /Game_name:.*?;/.test(text)
+      ? text.replace(/Game_name:.*?;/, `Game_name:${name};`)
+      : `Game_name:${name};\n${text}`;
+    fs.writeFileSync(configPath, next, 'utf8');
+  }
 }
 
 function writeDefaultProject(gamePath, name) {
@@ -125,7 +164,11 @@ export async function createProject(input = {}) {
     }
     const now = new Date().toISOString();
     ensureDir(root);
-    writeDefaultProject(gameDir(workspaceRoot, projectId), name);
+    const gamePath = gameDir(workspaceRoot, projectId);
+    writeDefaultProject(gamePath, name);
+    if (typeof input.templateGamePath === 'string' && input.templateGamePath.trim() !== '') {
+      applyTemplateGame(gamePath, input.templateGamePath, name);
+    }
     writeJson(projectMetaPath(workspaceRoot, projectId), {
       projectId,
       name,
@@ -143,10 +186,7 @@ export async function openProject(input = {}) {
     requireProject(workspaceRoot, projectId);
     const summary = summarizeProject(workspaceRoot, projectId);
     const game = gameDir(workspaceRoot, projectId);
-    const scenes = fs
-      .readdirSync(path.join(game, 'scene'))
-      .filter((name) => name.endsWith('.txt'))
-      .sort();
+    const scenes = collectSceneNames(path.join(game, 'scene'));
     return {
       ...summary,
       scenes,
