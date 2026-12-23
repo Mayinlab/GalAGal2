@@ -54,6 +54,7 @@ secrets.json
 api-keys.json
 credentials.json
 *.local
+.galagal/
 
 # 本机生成的游戏
 /games/

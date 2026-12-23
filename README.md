@@ -8,6 +8,10 @@ GalAGal2 vendors WebGAL and WebGAL_Terre source so later work can add AI-facing 
 
 The Terre polish console in `vendor/webgal-terre` uses that same engine API to create projects, edit scenes, replace backgrounds, portraits, voices and BGM, start preview, and export a web game. Set `GALAGAL_WORKSPACE` to share one project directory between the API and the console.
 
+## Local studio
+
+`apps/studio` is the local settings window and DSH dialog. It pins `@deepseek-ai/dsh@0.3.0-rc.5` (`dsh-v0.3.0-rc.5`, commit `42235f1263a2e7bd2e07617d27f498dcbb77a261`). Fill a chat API key in the local settings window, then ask the dialog to create a project and edit a scene. Keys stay in `$GALAGAL_HOME` and are not written into game projects. See `apps/studio/README.md`.
+
 A clean checkout builds the playback runtime with:
 
 ```bash

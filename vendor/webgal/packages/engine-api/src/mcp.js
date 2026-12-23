@@ -1,11 +1,15 @@
 import { createEnginePlugin } from './plugin.js';
 
-function encodeMessage(message) {
+function encodeContentLength(message) {
   const json = JSON.stringify(message);
   return `Content-Length: ${Buffer.byteLength(json, 'utf8')}\r\n\r\n${json}`;
 }
 
-function createParser(onMessage) {
+function encodeNdjson(message) {
+  return `${JSON.stringify(message)}\n`;
+}
+
+function createParser(onMessage, onFraming) {
   let buffer = Buffer.alloc(0);
   return (chunk) => {
     buffer = Buffer.concat([buffer, chunk]);
@@ -17,6 +21,7 @@ function createParser(onMessage) {
           const line = buffer.slice(0, newline).toString('utf8').trim();
           buffer = buffer.slice(newline + 1);
           if (line) {
+            onFraming('ndjson');
             onMessage(JSON.parse(line));
           }
           continue;
@@ -36,6 +41,7 @@ function createParser(onMessage) {
       }
       const body = buffer.slice(start, start + length).toString('utf8');
       buffer = buffer.slice(start + length);
+      onFraming('content-length');
       onMessage(JSON.parse(body));
     }
   };
@@ -43,9 +49,10 @@ function createParser(onMessage) {
 
 export function startMcpServer({ stdin = process.stdin, stdout = process.stdout } = {}) {
   const plugin = createEnginePlugin();
+  let framing = 'content-length';
 
   const send = (message) => {
-    stdout.write(encodeMessage(message));
+    stdout.write(framing === 'ndjson' ? encodeNdjson(message) : encodeContentLength(message));
   };
 
   const handle = async (message) => {
@@ -58,7 +65,7 @@ export function startMcpServer({ stdin = process.stdin, stdout = process.stdout 
         jsonrpc: '2.0',
         id,
         result: {
-          protocolVersion: '2024-11-05',
+          protocolVersion: params?.protocolVersion || '2024-11-05',
           capabilities: { tools: {} },
           serverInfo: { name: plugin.name, version: plugin.version },
         },
@@ -110,17 +117,22 @@ export function startMcpServer({ stdin = process.stdin, stdout = process.stdout 
     }
   };
 
-  const parse = createParser((message) => {
-    handle(message).catch((error) => {
-      if (message?.id !== undefined) {
-        send({
-          jsonrpc: '2.0',
-          id: message.id,
-          error: { code: -32000, message: error instanceof Error ? error.message : String(error) },
-        });
-      }
-    });
-  });
+  const parse = createParser(
+    (message) => {
+      handle(message).catch((error) => {
+        if (message?.id !== undefined) {
+          send({
+            jsonrpc: '2.0',
+            id: message.id,
+            error: { code: -32000, message: error instanceof Error ? error.message : String(error) },
+          });
+        }
+      });
+    },
+    (nextFraming) => {
+      framing = nextFraming;
+    },
+  );
 
   stdin.on('data', parse);
   return { plugin };
