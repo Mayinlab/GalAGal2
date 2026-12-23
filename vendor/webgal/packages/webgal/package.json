@@ -2,8 +2,8 @@
   "name": "webgal-engine",
   "version": "4.7.0",
   "scripts": {
-    "dev": "node scripts/build-default-template-screens.mjs && vite --host --port 3000",
-    "build": "node scripts/update-engine-version.js && node scripts/build-default-template-screens.mjs && cross-env NODE_ENV=production tsc && vite build --base=./",
+    "dev": "node scripts/ensure-init-register.mjs && node scripts/build-default-template-screens.mjs && vite --host --port 3000",
+    "build": "node scripts/ensure-init-register.mjs && node scripts/update-engine-version.js && node scripts/build-default-template-screens.mjs && cross-env NODE_ENV=production tsc && vite build --base=./",
     "preview": "vite preview",
     "lint": "eslint \"src/**/*.{ts,tsx}\" --fix",
     "prepublishOnly": "npm run build"

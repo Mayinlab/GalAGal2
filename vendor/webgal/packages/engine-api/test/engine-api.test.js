@@ -1,0 +1,264 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import {
+  createProject,
+  exportGame,
+  listProjects,
+  openProject,
+  readCommands,
+  readScene,
+  registerBackground,
+  registerBgm,
+  registerPortrait,
+  registerVoice,
+  startPreview,
+  stopPreview,
+  writeCommands,
+  writeScene,
+} from '../src/index.js';
+import { createEnginePlugin } from '../src/plugin.js';
+import { engineRuntimeReady } from '../src/paths.js';
+
+const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEMO_GAME = path.resolve(TEST_DIR, '..', '..', 'webgal', 'public', 'game');
+
+function tempWorkspace() {
+  return fs.mkdtempSync(path.join(os.tmpdir(), 'galagal-engine-'));
+}
+
+async function fetchText(url) {
+  const response = await fetch(url);
+  const text = await response.text();
+  return { status: response.status, text };
+}
+
+test('create, open, list, write scene, and register assets', async () => {
+  const workspaceRoot = tempWorkspace();
+  const created = await createProject({
+    workspaceRoot,
+    projectId: 'demo',
+    name: 'Demo Game',
+  });
+  assert.equal(created.ok, true);
+  assert.equal(created.data.projectId, 'demo');
+  assert.equal(created.data.name, 'Demo Game');
+
+  const listed = await listProjects({ workspaceRoot });
+  assert.equal(listed.ok, true);
+  assert.equal(listed.data.projects.length, 1);
+
+  const opened = await openProject({ workspaceRoot, projectId: 'demo' });
+  assert.equal(opened.ok, true);
+  assert.deepEqual(opened.data.scenes, ['start.txt']);
+
+  const written = await writeScene({
+    workspaceRoot,
+    projectId: 'demo',
+    sceneName: 'start',
+    text: 'changeBg:room.webp;\nHero:Hello there. -hello.wav;\nend;\n',
+  });
+  assert.equal(written.ok, true);
+  assert.equal(written.data.sceneName, 'start.txt');
+
+  const commands = await readCommands({
+    workspaceRoot,
+    projectId: 'demo',
+    sceneName: 'start.txt',
+  });
+  assert.equal(commands.ok, true);
+  assert.equal(commands.data.commands[0].command, 'changeBg');
+  assert.equal(commands.data.commands[1].command, 'say');
+  assert.equal(commands.data.commands[1].speaker, 'Hero');
+
+  const rewritten = await writeCommands({
+    workspaceRoot,
+    projectId: 'demo',
+    sceneName: 'start.txt',
+    commands: [
+      { command: 'changeBg', content: 'room.webp', args: [] },
+      { command: 'changeFigure', content: 'hero.webp', args: [{ key: 'left', value: true }] },
+      { command: 'bgm', content: 'theme.mp3', args: [] },
+      { command: 'say', speaker: 'Hero', content: 'Ready.', args: [{ key: 'vocal', value: 'hello.wav' }] },
+      { command: 'end', content: '', args: [] },
+    ],
+  });
+  assert.equal(rewritten.ok, true);
+
+  const scene = await readScene({ workspaceRoot, projectId: 'demo' });
+  assert.match(scene.data.text, /changeFigure:hero.webp -left;/);
+  assert.match(scene.data.text, /Hero:Ready. -hello.wav;/);
+
+  const bg = await registerBackground({
+    workspaceRoot,
+    projectId: 'demo',
+    sourcePath: path.join(DEMO_GAME, 'background', 'bg.webp'),
+    fileName: 'room.webp',
+  });
+  const portrait = await registerPortrait({
+    workspaceRoot,
+    projectId: 'demo',
+    sourcePath: path.join(DEMO_GAME, 'figure', 'stand.webp'),
+    fileName: 'hero.webp',
+  });
+  const voice = await registerVoice({
+    workspaceRoot,
+    projectId: 'demo',
+    sourcePath: path.join(DEMO_GAME, 'vocal', 'v1.wav'),
+    fileName: 'hello.wav',
+  });
+  const bgm = await registerBgm({
+    workspaceRoot,
+    projectId: 'demo',
+    sourcePath: path.join(DEMO_GAME, 'bgm', 's_Title.mp3'),
+    fileName: 'theme.mp3',
+  });
+  assert.equal(bg.ok && portrait.ok && voice.ok && bgm.ok, true);
+});
+
+test('stable errors for missing project and duplicate create', async () => {
+  const workspaceRoot = tempWorkspace();
+  const missing = await openProject({ workspaceRoot, projectId: 'missing' });
+  assert.equal(missing.ok, false);
+  assert.equal(missing.error.code, 'PROJECT_NOT_FOUND');
+
+  const invalid = await createProject({ workspaceRoot, projectId: '../escape' });
+  assert.equal(invalid.ok, false);
+  assert.equal(invalid.error.code, 'INVALID_ARGUMENT');
+
+  const first = await createProject({ workspaceRoot, projectId: 'dup' });
+  const second = await createProject({ workspaceRoot, projectId: 'dup' });
+  assert.equal(first.ok, true);
+  assert.equal(second.ok, false);
+  assert.equal(second.error.code, 'PROJECT_EXISTS');
+});
+
+test('plugin entry uses the same functions', async () => {
+  const workspaceRoot = tempWorkspace();
+  const plugin = createEnginePlugin();
+  const created = await plugin.call('createProject', {
+    workspaceRoot,
+    projectId: 'plugin-demo',
+    name: 'Plugin Demo',
+  });
+  assert.equal(created.ok, true);
+  const listed = await plugin.call('listProjects', { workspaceRoot });
+  assert.equal(listed.data.projects[0].projectId, 'plugin-demo');
+});
+
+test('preview and export a playable directory when the engine runtime is built', async (t) => {
+  if (!engineRuntimeReady()) {
+    t.skip('packages/webgal/dist is missing; run yarn webgal:build first');
+    return;
+  }
+  const workspaceRoot = tempWorkspace();
+  await createProject({ workspaceRoot, projectId: 'play', name: 'Play' });
+  await writeScene({
+    workspaceRoot,
+    projectId: 'play',
+    text: 'changeBg:room.webp;\nHero:Preview line.;\nend;\n',
+  });
+  await registerBackground({
+    workspaceRoot,
+    projectId: 'play',
+    sourcePath: path.join(DEMO_GAME, 'background', 'bg.webp'),
+    fileName: 'room.webp',
+  });
+
+  const preview = await startPreview({ workspaceRoot, projectId: 'play' });
+  assert.equal(preview.ok, true);
+  const index = await fetchText(preview.data.url);
+  const scene = await fetchText(`${preview.data.url}game/scene/start.txt`);
+  const asset = await fetch(`${preview.data.url}game/background/room.webp`);
+  assert.equal(index.status, 200);
+  assert.match(index.text, /WebGAL|root/);
+  assert.equal(scene.status, 200);
+  assert.match(scene.text, /Preview line/);
+  assert.equal(asset.status, 200);
+  const stopped = await stopPreview({ previewId: preview.data.previewId });
+  assert.equal(stopped.ok, true);
+
+  const outputDir = path.join(workspaceRoot, 'exported-play');
+  const exported = await exportGame({
+    workspaceRoot,
+    projectId: 'play',
+    outputDir,
+  });
+  assert.equal(exported.ok, true);
+  assert.equal(fs.existsSync(path.join(outputDir, 'index.html')), true);
+  assert.equal(
+    fs.readFileSync(path.join(outputDir, 'game', 'scene', 'start.txt'), 'utf8').includes('Preview line'),
+    true,
+  );
+  assert.equal(fs.existsSync(path.join(outputDir, 'game', 'background', 'room.webp')), true);
+});
+
+test('MCP server lists tools and creates a project', async () => {
+  const workspaceRoot = tempWorkspace();
+  const child = spawn(process.execPath, [path.resolve(TEST_DIR, '..', 'bin', 'mcp.js')], {
+    stdio: ['pipe', 'pipe', 'pipe'],
+  });
+
+  const pending = new Map();
+  let buffer = Buffer.alloc(0);
+  child.stdout.on('data', (chunk) => {
+    buffer = Buffer.concat([buffer, chunk]);
+    while (true) {
+      const headerEnd = buffer.indexOf('\r\n\r\n');
+      if (headerEnd < 0) return;
+      const header = buffer.slice(0, headerEnd).toString('utf8');
+      const match = header.match(/Content-Length:\s*(\d+)/i);
+      if (!match) return;
+      const length = Number(match[1]);
+      const start = headerEnd + 4;
+      if (buffer.length < start + length) return;
+      const message = JSON.parse(buffer.slice(start, start + length).toString('utf8'));
+      buffer = buffer.slice(start + length);
+      const waiter = pending.get(message.id);
+      if (waiter) {
+        pending.delete(message.id);
+        waiter(message);
+      }
+    }
+  });
+
+  function rpc(id, method, params) {
+    const payload = JSON.stringify({ jsonrpc: '2.0', id, method, params });
+    child.stdin.write(`Content-Length: ${Buffer.byteLength(payload)}\r\n\r\n${payload}`);
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`MCP timeout for ${method}`)), 5000);
+      pending.set(id, (message) => {
+        clearTimeout(timer);
+        resolve(message);
+      });
+    });
+  }
+
+  try {
+    const initialized = await rpc(1, 'initialize', {
+      protocolVersion: '2024-11-05',
+      capabilities: {},
+      clientInfo: { name: 'test', version: '1.0.0' },
+    });
+    assert.equal(initialized.result.serverInfo.name, 'galagal-webgal-engine');
+
+    const tools = await rpc(2, 'tools/list', {});
+    const names = tools.result.tools.map((tool) => tool.name);
+    assert.equal(names.includes('createProject'), true);
+    assert.equal(names.includes('exportGame'), true);
+
+    const created = await rpc(3, 'tools/call', {
+      name: 'createProject',
+      arguments: { workspaceRoot, projectId: 'mcp-demo', name: 'MCP Demo' },
+    });
+    const body = JSON.parse(created.result.content[0].text);
+    assert.equal(body.ok, true);
+    assert.equal(body.data.projectId, 'mcp-demo');
+  } finally {
+    child.kill();
+  }
+});

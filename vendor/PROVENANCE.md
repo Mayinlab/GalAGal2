@@ -1,6 +1,8 @@
 # Vendored source provenance
 
-Imported as unmodified source snapshots. Nested `.git` directories were omitted.
+Imported as source snapshots. Nested `.git` directories were omitted.
+
+GalAGal later added `vendor/webgal/packages/engine-api`, a Node API for AI, skills, MCP, and plugins. That package is MPL-2.0, matching WebGAL. Existing WebGAL playback sources and license files stay in place.
 
 ## WebGAL
 
