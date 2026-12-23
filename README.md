@@ -2,6 +2,16 @@
 
 GalAGal2 vendors WebGAL and WebGAL_Terre source so later work can add AI-facing engine interfaces, skills, MCP, and plugins on top of those trees.
 
+## Engine API
+
+`vendor/webgal/packages/engine-api` is the Node interface for AI, skills, MCP, and plugins. Callers can create a local project, write scenes, register assets, start preview, and export a game directory without opening the Terre polish editor. See that package README for methods, errors, CLI, and MCP.
+
+From the repository root:
+
+```bash
+scripts/prove-engine-api.sh
+```
+
 This repository is separate from the old GalAGal project.
 
 ## Vendored sources

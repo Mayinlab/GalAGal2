@@ -1,0 +1,104 @@
+# WebGAL engine API
+
+This package is the GalAGal engine interface. AI agents, skills, MCP clients, and plugins call these functions directly. They do not click the Terre polish editor.
+
+Playback still uses the existing WebGAL 4.7.0 engine. This package only creates and edits local game files, then serves or exports them with the built engine runtime.
+
+License: MPL-2.0. See `LICENSE`.
+
+## Build the playback runtime
+
+From `vendor/webgal`:
+
+```bash
+yarn install
+yarn webgal:build
+```
+
+Preview and export need `packages/webgal/dist`. Set `GALAGAL_ENGINE_DIST` to use another built runtime.
+
+Local projects default to `./local-games`, or `GALAGAL_WORKSPACE`.
+
+## Call from Node
+
+```js
+import {
+  createProject,
+  writeScene,
+  registerBackground,
+  registerPortrait,
+  registerVoice,
+  registerBgm,
+  startPreview,
+  exportGame,
+} from './src/index.js';
+
+const workspaceRoot = '/tmp/galagal-games';
+await createProject({ workspaceRoot, projectId: 'demo', name: 'Demo' });
+await writeScene({
+  workspaceRoot,
+  projectId: 'demo',
+  sceneName: 'start.txt',
+  text: 'changeBg:room.webp;\nHero:Hello.;\nend;\n',
+});
+```
+
+Every call returns `{ ok: true, data }` or `{ ok: false, error: { code, message, details? } }`.
+
+### Methods
+
+| Method | Required inputs | Success `data` |
+|---|---|---|
+| `createProject` | `projectId` | project summary |
+| `openProject` | `projectId` | project summary and scene list |
+| `listProjects` | none | `{ workspaceRoot, projects }` |
+| `listScenes` | `projectId` | `{ scenes }` |
+| `readScene` | `projectId` | `{ text, commands }` |
+| `writeScene` | `projectId` and `text` or `commands` | written scene |
+| `readCommands` | `projectId` | `{ commands }` |
+| `writeCommands` | `projectId`, `commands` | written commands |
+| `registerBackground` | `projectId`, `sourcePath` | registered file |
+| `registerPortrait` | `projectId`, `sourcePath` | registered file |
+| `registerVoice` | `projectId`, `sourcePath` | registered file |
+| `registerBgm` | `projectId`, `sourcePath` | registered file |
+| `listAssets` | `projectId` | asset file names |
+| `startPreview` | `projectId` | `{ previewId, url, port }` |
+| `stopPreview` | `previewId` | `{ stopped: true }` |
+| `exportGame` | `projectId`, `outputDir` | exported directory |
+
+Optional `workspaceRoot` overrides the default workspace. `sceneName` defaults to `start.txt`.
+
+### Error codes
+
+`INVALID_ARGUMENT`, `PROJECT_NOT_FOUND`, `PROJECT_EXISTS`, `SCENE_NOT_FOUND`, `ASSET_NOT_FOUND`, `ASSET_TYPE_INVALID`, `PATH_ESCAPE`, `ENGINE_RUNTIME_MISSING`, `PREVIEW_FAILED`, `PREVIEW_NOT_FOUND`, `EXPORT_FAILED`, `IO_ERROR`, `UNKNOWN_METHOD`.
+
+## CLI
+
+```bash
+node ./bin/cli.js createProject --projectId demo --name Demo --workspaceRoot /tmp/galagal-games
+node ./bin/cli.js writeScene --json '{"workspaceRoot":"/tmp/galagal-games","projectId":"demo","sceneName":"start.txt","text":"Hero:Hello.;\nend;\n"}'
+```
+
+## MCP
+
+```bash
+node ./bin/mcp.js
+```
+
+The MCP server uses the same functions. Tools match the method names above.
+
+## Plugin
+
+```js
+import { createEnginePlugin } from './src/plugin.js';
+const plugin = createEnginePlugin();
+await plugin.call('listProjects', { workspaceRoot: '/tmp/galagal-games' });
+```
+
+## Prove the path
+
+```bash
+yarn engine-api:prove
+```
+
+That script creates a project, writes one scene, registers assets, starts preview, and exports a game directory without opening the polish editor.

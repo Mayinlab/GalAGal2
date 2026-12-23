@@ -1,0 +1,26 @@
+{
+  "name": "webgal-engine-api",
+  "version": "1.0.0",
+  "description": "Stable Node API for creating, editing, previewing, and exporting local WebGAL games without the polish editor.",
+  "license": "MPL-2.0",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./plugin": "./src/plugin.js",
+    "./mcp": "./src/mcp.js"
+  },
+  "bin": {
+    "galagal-engine": "./bin/cli.js",
+    "galagal-engine-mcp": "./bin/mcp.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "cli": "node ./bin/cli.js",
+    "mcp": "node ./bin/mcp.js",
+    "prove": "node ./test/prove-path.js"
+  }
+}

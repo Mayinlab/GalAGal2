@@ -13,7 +13,10 @@
     "parser:test": "cd packages/parser && yarn test",
     "parser:test-coverage": "cd packages/parser && yarn coverage",
     "parser:build": "cd packages/parser && yarn build",
-    "parser:build-ci": "cd packages/parser && yarn build-ci"
+    "parser:build-ci": "cd packages/parser && yarn build-ci",
+    "engine-api:test": "cd packages/engine-api && yarn test",
+    "engine-api:prove": "cd packages/engine-api && yarn prove",
+    "engine-api:mcp": "cd packages/engine-api && yarn mcp"
   },
   "license": "MPL-2.0",
   "workspaces": {
