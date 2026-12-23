@@ -19,8 +19,6 @@ import { promisify } from 'util';
 import { execFile } from 'child_process';
 import { join } from 'path';
 import {
-  createAnimationEntity,
-  createCharacterEntity,
   normalizeEntityRelativePath,
   normalizeGameDirName,
 } from './game-entity-creator';
@@ -126,21 +124,13 @@ export class ManageGameService {
         ),
         this.webgalFs.getPathFromRoot(`/public/games/${gameDir}/`),
       );
-      await this.webgalFs.replaceTextFile(
-        this.webgalFs.getPathFromRoot(
-          `/public/games/${gameDir}/game/config.txt`,
-        ),
-        /Game_name:.*?;/,
-        `Game_name:${gameName};`,
-      );
-    }
-
-    // 应用模板时删除原有模板
-    if (!ignoreTemplate) {
-      const gameTemplatePath = this.webgalFs.getPathFromRoot(
-        `/public/games/${gameDir}/game/template`,
-      );
-      await this.webgalFs.deleteFileOrDirectory(gameTemplatePath);
+      const config = (await this.engineApi.call('readConfig', {
+        projectId: gameDir,
+      })) as { text: string };
+      await this.engineApi.call('writeConfig', {
+        projectId: gameDir,
+        text: config.text.replace(/Game_name:.*?;/, `Game_name:${gameName};`),
+      });
     }
 
     let templateApplied = false;
@@ -149,41 +139,44 @@ export class ManageGameService {
         `/public/templates/${templateDir}/`,
       );
       if (await this.webgalFs.existsDir(templatePath)) {
-        const gameTemplateRoot = this.webgalFs.getPathFromRoot(
-          `/public/games/${gameDir}/game/template/`,
-        );
-        await this.webgalFs.copy(templatePath, gameTemplateRoot);
-        const cfgPath = this.webgalFs.getPathFromRoot(
-          `/public/games/${gameDir}/game/template/template.json`,
-        );
+        let applyRoot = templatePath;
+        const cfgPath = join(templatePath, 'template.json');
         if (await this.webgalFs.exists(cfgPath)) {
           try {
             const rawCfg = await this.webgalFs.readTextFile(cfgPath);
             const parsedCfg = JSON.parse(rawCfg as string) as TemplateConfigDto;
             if (isCustomUiTemplate(parsedCfg)) {
+              const stagedRoot = `${templatePath.replace(/\/+$/, '')}-galagal-stage`;
+              await this.webgalFs.copy(templatePath, stagedRoot);
               await copyMissingBuiltInScreenAssets(
-                gameTemplateRoot,
+                stagedRoot,
                 this.webgalFs.getPathFromRoot(
                   '/assets/templates/WebGAL_Default_Template/',
                 ),
               );
+              applyRoot = stagedRoot;
             }
           } catch {
             // 忽略无法解析的自定义模板配置
           }
         }
+        await this.engineApi.call('applyTemplate', {
+          projectId: gameDir,
+          templatePath: applyRoot,
+        });
+        if (applyRoot !== templatePath) {
+          await this.webgalFs.deleteFileOrDirectory(applyRoot);
+        }
         templateApplied = true;
       }
     }
     if (!templateApplied && !ignoreTemplate) {
-      await this.webgalFs.copy(
-        this.webgalFs.getPathFromRoot(
+      await this.engineApi.call('applyTemplate', {
+        projectId: gameDir,
+        templatePath: this.webgalFs.getPathFromRoot(
           '/assets/templates/WebGAL_Default_Template/',
         ),
-        this.webgalFs.getPathFromRoot(
-          `/public/games/${gameDir}/game/template/`,
-        ),
-      );
+      });
     }
 
     return true;
@@ -257,27 +250,26 @@ export class ManageGameService {
     gameName: string,
     animationName: string,
   ): Promise<void> {
-    await createAnimationEntity(this.webgalFs, gameName, animationName, (dir) =>
-      this.updateAnimationTable(dir),
-    );
+    await this.engineApi.call('createAnimation', {
+      projectId: gameName,
+      animationName,
+    });
   }
 
   async createNewCharacter(
     gameName: string,
     characterName: string,
   ): Promise<void> {
-    await createCharacterEntity(this.webgalFs, gameName, characterName);
+    await this.engineApi.call('createCharacter', {
+      projectId: gameName,
+      characterName,
+    });
   }
 
   async updateAnimationTable(gameName: string): Promise<boolean> {
-    const animationDir = this.webgalFs.getPathFromRoot(
-      `/public/games/${gameName}/game/animation`,
-    );
-    if (!(await this.webgalFs.existsDir(animationDir))) {
-      return false;
-    }
-    const animationList = await this.collectAnimationList(animationDir);
-    await this.writeAnimationTable(gameName, animationList);
+    await this.engineApi.call('updateAnimationTable', {
+      projectId: gameName,
+    });
     return true;
   }
 

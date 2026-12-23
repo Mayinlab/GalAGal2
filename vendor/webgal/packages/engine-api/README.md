@@ -74,12 +74,27 @@ Every call returns `{ ok: true, data }` or `{ ok: false, error: { code, message,
 | `startPreview` | `projectId` | `{ previewId, url, port }` |
 | `stopPreview` | `previewId` | `{ stopped: true }` |
 | `exportGame` | `projectId`, `outputDir` | exported directory |
+| `readProjectFile` | `projectId`, `relativePath` | `{ text }` |
+| `writeProjectFile` | `projectId`, `relativePath`, `text` | written file |
+| `writeProjectBinary` | `projectId`, `relativePath`, `sourcePath` | written file |
+| `deleteProjectPath` | `projectId`, `relativePath` | `{ deleted: true }` |
+| `renameProjectPath` | `projectId`, `relativePath`, `newName` | renamed path |
+| `createProjectFolder` | `projectId`, `relativePath` | created folder |
+| `copyIntoProject` | `projectId`, `sourcePath`, `relativePath` | copied path |
+| `readConfig` / `writeConfig` | `projectId` | config text |
+| `readFlowchart` / `writeFlowchart` | `projectId` | flowchart text |
+| `readAnimation` / `writeAnimation` / `createAnimation` | `projectId`, `animationName` | animation file |
+| `updateAnimationTable` | `projectId` | animation list |
+| `readCharacter` / `writeCharacter` / `createCharacter` | `projectId`, `characterName` | character file |
+| `applyTemplate` | `projectId`, `templatePath` | applied template directory |
+| `renameProject` | `projectId`, `newProjectId` | renamed project |
+| `deleteProject` | `projectId` | `{ deleted: true }` |
 
 Optional `workspaceRoot` overrides the default workspace. `sceneName` defaults to `start.txt`. `createProject` also accepts `templateGamePath` to seed a project from an existing WebGAL `game/` directory. Project, scene, and asset names may use the same directory names as the Terre polish console, including spaces and Unicode, as long as they stay inside the workspace.
 
 ### Error codes
 
-`INVALID_ARGUMENT`, `PROJECT_NOT_FOUND`, `PROJECT_EXISTS`, `SCENE_NOT_FOUND`, `ASSET_NOT_FOUND`, `ASSET_TYPE_INVALID`, `PATH_ESCAPE`, `ENGINE_RUNTIME_MISSING`, `PREVIEW_FAILED`, `PREVIEW_NOT_FOUND`, `EXPORT_FAILED`, `IO_ERROR`, `UNKNOWN_METHOD`.
+`INVALID_ARGUMENT`, `PROJECT_NOT_FOUND`, `PROJECT_EXISTS`, `SCENE_NOT_FOUND`, `FILE_NOT_FOUND`, `ASSET_NOT_FOUND`, `ASSET_TYPE_INVALID`, `PATH_ESCAPE`, `ENGINE_RUNTIME_MISSING`, `PREVIEW_FAILED`, `PREVIEW_NOT_FOUND`, `EXPORT_FAILED`, `IO_ERROR`, `UNKNOWN_METHOD`.
 
 ## CLI
 

@@ -10,6 +10,7 @@ type EngineResult<T = unknown> =
   | { ok: false; error: { code: string; message: string; details?: unknown } };
 
 type EngineApiModule = {
+  call: (method: string, input: Record<string, unknown>) => Promise<EngineResult>;
   createProject: (input: Record<string, unknown>) => Promise<EngineResult>;
   openProject: (input: Record<string, unknown>) => Promise<EngineResult>;
   listProjects: (input: Record<string, unknown>) => Promise<EngineResult>;
@@ -175,6 +176,118 @@ export class EngineApiBridge {
         outputDir,
       }),
     );
+  }
+
+  async call(method: string, input: Record<string, unknown> = {}) {
+    return this.unwrap(
+      await (
+        await this.load()
+      ).call(method, {
+        workspaceRoot: this.workspaceRoot(),
+        ...input,
+      }),
+    );
+  }
+
+  parseGameProjectPath(
+    rawPath: string,
+  ): { projectId: string; relativePath: string } | null {
+    const decoded = decodeURI(rawPath ?? '').replace(/\\/g, '/');
+    const workspaceRoot = this.workspaceRoot().replace(/\\/g, '/');
+    let normalized = decoded.replace(/^\/+/, '');
+    if (decoded.startsWith(workspaceRoot + '/') || decoded === workspaceRoot) {
+      normalized = decoded.slice(workspaceRoot.length).replace(/^\/+/, '');
+      const [projectId, ...rest] = normalized.split('/');
+      if (!projectId || rest.length === 0) {
+        return null;
+      }
+      return { projectId, relativePath: rest.join('/') };
+    }
+    normalized = normalized.replace(/^public\//, '');
+    const match = normalized.match(/^games\/([^/]+)\/(.+)$/);
+    if (!match) {
+      return null;
+    }
+    return { projectId: match[1], relativePath: match[2] };
+  }
+
+  async writeGameText(rawPath: string, text: string) {
+    const parsed = this.parseGameProjectPath(rawPath);
+    if (!parsed) {
+      return null;
+    }
+    const scene = this.parseGameScenePath(rawPath);
+    if (scene) {
+      return this.writeScene(scene.projectId, scene.sceneName, text);
+    }
+    return this.call('writeProjectFile', {
+      projectId: parsed.projectId,
+      relativePath: parsed.relativePath,
+      text,
+    });
+  }
+
+  async writeGameBinary(rawDirectory: string, fileName: string, buffer: Buffer) {
+    const parsed = this.parseGameProjectPath(
+      `${rawDirectory.replace(/\/+$/, '')}/${fileName}`,
+    );
+    if (!parsed) {
+      return null;
+    }
+    const assetTarget = this.parseGameAssetUpload(rawDirectory);
+    if (assetTarget) {
+      return this.registerUploadedAsset(
+        assetTarget.projectId,
+        assetTarget.folder,
+        fileName,
+        buffer,
+      );
+    }
+    const tempDir = await fs.promises.mkdtemp(
+      path.join(os.tmpdir(), 'galagal-file-'),
+    );
+    const sourcePath = path.join(tempDir, fileName);
+    try {
+      await fs.promises.writeFile(sourcePath, buffer);
+      return this.call('writeProjectBinary', {
+        projectId: parsed.projectId,
+        relativePath: parsed.relativePath,
+        sourcePath,
+      });
+    } finally {
+      await fs.promises.rm(tempDir, { recursive: true, force: true });
+    }
+  }
+
+  async copyGameFileWithIncrement(projectId: string, relativePath: string) {
+    const sourcePath = path.join(this.workspaceRoot(), projectId, relativePath);
+    const dir = path.posix.dirname(relativePath);
+    const ext = path.extname(relativePath);
+    const base = path.basename(relativePath, ext);
+    let nextRelative = `${dir}/${base}_001${ext}`.replace(/^\.\//, '');
+    for (let index = 1; index < 1000; index += 1) {
+      nextRelative = `${dir}/${base}_${index.toString().padStart(3, '0')}${ext}`.replace(
+        /^\.\//,
+        '',
+      );
+      try {
+        await this.call('readProjectFile', {
+          projectId,
+          relativePath: nextRelative,
+        });
+      } catch (error) {
+        if ((error as { code?: string }).code === 'FILE_NOT_FOUND') {
+          break;
+        }
+        throw error;
+      }
+    }
+    const written = (await this.call('copyIntoProject', {
+      projectId,
+      sourcePath,
+      relativePath: nextRelative,
+    })) as { path: string };
+    return written.path;
   }
 
   parseGameScenePath(rawPath: string): { projectId: string; sceneName: string } | null {

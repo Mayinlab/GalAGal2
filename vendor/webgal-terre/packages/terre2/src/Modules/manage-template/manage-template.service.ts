@@ -19,6 +19,7 @@ import { randomUUID } from 'crypto';
 import { UserDataService } from '../user-data/user-data.service';
 import { _open } from '../../util/open';
 import { dirname, join } from 'path';
+import { tmpdir } from 'os';
 import {
   copyMissingBuiltInScreenAssets,
   getDefaultTemplateScreensConfig,
@@ -28,6 +29,7 @@ import {
   isUiScreenId,
 } from './screen-registry';
 import { migrateLegacyTemplateDirectory } from './legacy-template-migrator';
+import { EngineApiBridge } from '../engine-api/engine-api.bridge';
 import { extractScreenPackage } from './screen-package.util';
 
 @Injectable()
@@ -35,6 +37,7 @@ export class ManageTemplateService {
   constructor(
     private readonly logger: ConsoleLogger,
     private readonly webgalFs: WebgalFsService,
+    private readonly engineApi: EngineApiBridge,
   ) {}
 
   private async templateDirExists(templateDir: string): Promise<boolean> {
@@ -283,14 +286,24 @@ export class ManageTemplateService {
         );
       }
 
-      // 删除指定游戏的模板
-      await this.webgalFs.deleteFileOrDirectory(gameTemplateRoot);
-
-      // 递归复制指定的模板到游戏
-      await this.webgalFs.copy(sourceTemplateRoot, gameTemplateRoot);
-
+      let applyRoot = sourceTemplateRoot;
+      let stagedRoot: string | null = null;
       if (templateConfig && !isWritableUserTemplate) {
-        await this.ensureBuiltInScreenAssets(gameTemplateRoot, templateConfig);
+        stagedRoot = await fsp.mkdtemp(join(tmpdir(), 'galagal-apply-template-'));
+        await this.webgalFs.copy(sourceTemplateRoot, stagedRoot);
+        await this.ensureBuiltInScreenAssets(stagedRoot, templateConfig);
+        applyRoot = stagedRoot;
+      }
+
+      try {
+        await this.engineApi.call('applyTemplate', {
+          projectId: gameDir,
+          templatePath: applyRoot,
+        });
+      } finally {
+        if (stagedRoot) {
+          await fsp.rm(stagedRoot, { recursive: true, force: true });
+        }
       }
 
       return true;
@@ -458,11 +471,23 @@ export class ManageTemplateService {
     const gameTemplateRoot = this.webgalFs.getPathFromRoot(
       `/public/games/${gameDir}/game/template`,
     );
-    await fsp.mkdir(gameTemplateRoot, { recursive: true });
-    return migrateLegacyTemplateDirectory(
-      gameTemplateRoot,
-      UserDataService.getDefaultTemplateRoot(),
-    );
+    const tempRoot = await fsp.mkdtemp(join(tmpdir(), 'galagal-upgrade-template-'));
+    try {
+      if (await this.webgalFs.existsDir(gameTemplateRoot)) {
+        await this.webgalFs.copy(gameTemplateRoot, tempRoot);
+      }
+      const migrated = await migrateLegacyTemplateDirectory(
+        tempRoot,
+        UserDataService.getDefaultTemplateRoot(),
+      );
+      await this.engineApi.call('applyTemplate', {
+        projectId: gameDir,
+        templatePath: tempRoot,
+      });
+      return migrated;
+    } finally {
+      await fsp.rm(tempRoot, { recursive: true, force: true });
+    }
   }
 
   async getTemplateScreens(
