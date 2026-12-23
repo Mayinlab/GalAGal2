@@ -8,14 +8,23 @@ License: MPL-2.0. See `LICENSE`.
 
 ## Build the playback runtime
 
+A clean checkout does not contain `packages/webgal/src/Core/util/pixiPerformManager/initRegister.ts`. Upstream WebGAL 4.7.0 gitignores that file. After upstream commit `4e1b299`, the file is the static glob:
+
+```ts
+import.meta.glob('../../gameScripts/pixi/performs/*.{ts,js,tsx,jsx}', { eager: true });
+```
+
+`yarn webgal:build` writes that 4.7.0 file through `packages/webgal/scripts/ensure-init-register.mjs` before compiling. Do not add the generated file by hand.
+
 From `vendor/webgal`:
 
 ```bash
 yarn install
+yarn parser:build
 yarn webgal:build
 ```
 
-Preview and export need `packages/webgal/dist`. Set `GALAGAL_ENGINE_DIST` to use another built runtime.
+`yarn build` runs the parser build and the engine build together. Preview and export need `packages/webgal/dist`. Set `GALAGAL_ENGINE_DIST` to use another built runtime.
 
 Local projects default to `./local-games`, or `GALAGAL_WORKSPACE`.
 
@@ -97,8 +106,10 @@ await plugin.call('listProjects', { workspaceRoot: '/tmp/galagal-games' });
 
 ## Prove the path
 
+From the GalAGal2 repository root:
+
 ```bash
-yarn engine-api:prove
+scripts/prove-engine-api.sh
 ```
 
-That script creates a project, writes one scene, registers assets, starts preview, and exports a game directory without opening the polish editor.
+That script installs dependencies if needed, builds the parser and engine runtime, then creates a project, writes one scene, registers assets, starts preview, and exports a game directory without opening the polish editor.

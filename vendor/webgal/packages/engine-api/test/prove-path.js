@@ -26,7 +26,7 @@ function assertOk(result, label) {
 }
 
 if (!engineRuntimeReady()) {
-  console.error('Engine runtime missing. From vendor/webgal run: yarn install && yarn webgal:build');
+  console.error('Engine runtime missing. From vendor/webgal run: yarn install && yarn parser:build && yarn webgal:build');
   process.exit(1);
 }
 
